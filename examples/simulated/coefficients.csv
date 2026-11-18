@@ -1,0 +1,14 @@
+method,feature,standardized_coefficient
+calibrated_quality_only,correctness,0.005696443644095304
+calibrated_quality_only,groundedness,2.2745943864077898
+calibrated_quality_only,completeness,4.084745494278567
+calibrated_quality_only,relevance,-1.2812173025092413
+ccri,correctness,0.6276321936916639
+ccri,groundedness,1.0857112300902827
+ccri,completeness,2.105821944479442
+ccri,relevance,0.28956990484732553
+ccri,semantic_consistency,1.209282323576778
+ccri,contradiction_rate,-0.6096421276072422
+ccri,material_omission_rate,-1.49368204387383
+ccri,abstention_mismatch_rate,0.4982988408258675
+ccri,lexical_cosine,0.3402471346239067

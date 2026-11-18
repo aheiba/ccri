@@ -1,0 +1,842 @@
+[
+  {
+    "question_id": "Q01-factual",
+    "variation": 1,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q01-factual",
+    "variation": 2,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q01-procedural",
+    "variation": 1,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q01-procedural",
+    "variation": 2,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q01-synthesis",
+    "variation": 1,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q01-synthesis",
+    "variation": 2,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q01-insufficient",
+    "variation": 1,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q01-insufficient",
+    "variation": 2,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q02-factual",
+    "variation": 1,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q02-factual",
+    "variation": 2,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q02-procedural",
+    "variation": 1,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q02-procedural",
+    "variation": 2,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q02-synthesis",
+    "variation": 1,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q02-synthesis",
+    "variation": 2,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q02-insufficient",
+    "variation": 1,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q02-insufficient",
+    "variation": 2,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q03-factual",
+    "variation": 1,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q03-factual",
+    "variation": 2,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q03-procedural",
+    "variation": 1,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q03-procedural",
+    "variation": 2,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q03-synthesis",
+    "variation": 1,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q03-synthesis",
+    "variation": 2,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q03-insufficient",
+    "variation": 1,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q03-insufficient",
+    "variation": 2,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q04-factual",
+    "variation": 1,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q04-factual",
+    "variation": 2,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q04-procedural",
+    "variation": 1,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q04-procedural",
+    "variation": 2,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q04-synthesis",
+    "variation": 1,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q04-synthesis",
+    "variation": 2,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q04-insufficient",
+    "variation": 1,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q04-insufficient",
+    "variation": 2,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q05-factual",
+    "variation": 1,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q05-factual",
+    "variation": 2,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q05-procedural",
+    "variation": 1,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q05-procedural",
+    "variation": 2,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q05-synthesis",
+    "variation": 1,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q05-synthesis",
+    "variation": 2,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q05-insufficient",
+    "variation": 1,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q05-insufficient",
+    "variation": 2,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q06-factual",
+    "variation": 1,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q06-factual",
+    "variation": 2,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q06-procedural",
+    "variation": 1,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q06-procedural",
+    "variation": 2,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q06-synthesis",
+    "variation": 1,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q06-synthesis",
+    "variation": 2,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q06-insufficient",
+    "variation": 1,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q06-insufficient",
+    "variation": 2,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q07-factual",
+    "variation": 1,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q07-factual",
+    "variation": 2,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q07-procedural",
+    "variation": 1,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q07-procedural",
+    "variation": 2,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q07-synthesis",
+    "variation": 1,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q07-synthesis",
+    "variation": 2,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q07-insufficient",
+    "variation": 1,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q07-insufficient",
+    "variation": 2,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q08-factual",
+    "variation": 1,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q08-factual",
+    "variation": 2,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q08-procedural",
+    "variation": 1,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q08-procedural",
+    "variation": 2,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q08-synthesis",
+    "variation": 1,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q08-synthesis",
+    "variation": 2,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q08-insufficient",
+    "variation": 1,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q08-insufficient",
+    "variation": 2,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q09-factual",
+    "variation": 1,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q09-factual",
+    "variation": 2,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q09-procedural",
+    "variation": 1,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q09-procedural",
+    "variation": 2,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q09-synthesis",
+    "variation": 1,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q09-synthesis",
+    "variation": 2,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q09-insufficient",
+    "variation": 1,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q09-insufficient",
+    "variation": 2,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q10-factual",
+    "variation": 1,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q10-factual",
+    "variation": 2,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q10-procedural",
+    "variation": 1,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q10-procedural",
+    "variation": 2,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q10-synthesis",
+    "variation": 1,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q10-synthesis",
+    "variation": 2,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q10-insufficient",
+    "variation": 1,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q10-insufficient",
+    "variation": 2,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q11-factual",
+    "variation": 1,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q11-factual",
+    "variation": 2,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q11-procedural",
+    "variation": 1,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q11-procedural",
+    "variation": 2,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q11-synthesis",
+    "variation": 1,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q11-synthesis",
+    "variation": 2,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q11-insufficient",
+    "variation": 1,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q11-insufficient",
+    "variation": 2,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q12-factual",
+    "variation": 1,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q12-factual",
+    "variation": 2,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q12-procedural",
+    "variation": 1,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q12-procedural",
+    "variation": 2,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q12-synthesis",
+    "variation": 1,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q12-synthesis",
+    "variation": 2,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q12-insufficient",
+    "variation": 1,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q12-insufficient",
+    "variation": 2,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q13-factual",
+    "variation": 1,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q13-factual",
+    "variation": 2,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q13-procedural",
+    "variation": 1,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q13-procedural",
+    "variation": 2,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q13-synthesis",
+    "variation": 1,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q13-synthesis",
+    "variation": 2,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q13-insufficient",
+    "variation": 1,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q13-insufficient",
+    "variation": 2,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q14-factual",
+    "variation": 1,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q14-factual",
+    "variation": 2,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q14-procedural",
+    "variation": 1,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q14-procedural",
+    "variation": 2,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q14-synthesis",
+    "variation": 1,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q14-synthesis",
+    "variation": 2,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q14-insufficient",
+    "variation": 1,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q14-insufficient",
+    "variation": 2,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q15-factual",
+    "variation": 1,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q15-factual",
+    "variation": 2,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q15-procedural",
+    "variation": 1,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q15-procedural",
+    "variation": 2,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q15-synthesis",
+    "variation": 1,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q15-synthesis",
+    "variation": 2,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q15-insufficient",
+    "variation": 1,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  },
+  {
+    "question_id": "Q15-insufficient",
+    "variation": 2,
+    "topic_preserved": true,
+    "numeric_constraints_preserved": true,
+    "human_checked": false
+  }
+]

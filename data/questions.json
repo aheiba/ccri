@@ -1,0 +1,1172 @@
+[
+  {
+    "question_id": "Q01-factual",
+    "category": "factual",
+    "topic": "travel expenses",
+    "variations": [
+      "Who approves travel expenses requests?",
+      "Which role authorizes requests for travel expenses?",
+      "Whose approval is required for a travel expenses request?"
+    ],
+    "required_claims": [
+      "For travel expenses, the approver is the Finance Manager."
+    ],
+    "reference_answer": "For travel expenses, the approver is the Finance Manager.",
+    "should_abstain": false,
+    "evidence_doc_ids": [
+      "D01-policy",
+      "D01-procedure"
+    ],
+    "paraphrase_status": "curated_synthetic_pending_human_review"
+  },
+  {
+    "question_id": "Q01-procedural",
+    "category": "procedural",
+    "topic": "travel expenses",
+    "variations": [
+      "What steps must I follow for travel expenses?",
+      "Describe the required procedure for travel expenses.",
+      "How should a request for travel expenses be processed from start to finish?"
+    ],
+    "required_claims": [
+      "For travel expenses, first submit a request through the expense portal.",
+      "For travel expenses, then attach the event record and obtain approval from the Finance Manager.",
+      "For travel expenses, finally retain the approval receipt for audit."
+    ],
+    "reference_answer": "For travel expenses, first submit a request through the expense portal. For travel expenses, then attach the event record and obtain approval from the Finance Manager. For travel expenses, finally retain the approval receipt for audit.",
+    "should_abstain": false,
+    "evidence_doc_ids": [
+      "D01-policy",
+      "D01-procedure"
+    ],
+    "paraphrase_status": "curated_synthetic_pending_human_review"
+  },
+  {
+    "question_id": "Q01-synthesis",
+    "category": "synthesis",
+    "topic": "travel expenses",
+    "variations": [
+      "For travel expenses, what is the submission deadline and what evidence and approval are required?",
+      "When must I submit a travel expenses request, and which record and authorizer are needed?",
+      "Explain both the timing rule and the record and approval requirements for travel expenses."
+    ],
+    "required_claims": [
+      "For travel expenses, the submission deadline is 10 calendar days after the event.",
+      "For travel expenses, then attach the event record and obtain approval from the Finance Manager."
+    ],
+    "reference_answer": "For travel expenses, the submission deadline is 10 calendar days after the event. For travel expenses, then attach the event record and obtain approval from the Finance Manager.",
+    "should_abstain": false,
+    "evidence_doc_ids": [
+      "D01-policy",
+      "D01-procedure"
+    ],
+    "paraphrase_status": "curated_synthetic_pending_human_review"
+  },
+  {
+    "question_id": "Q01-insufficient",
+    "category": "insufficient",
+    "topic": "travel expenses",
+    "variations": [
+      "What is the weekend exception fee for travel expenses?",
+      "How much is charged as a weekend exception fee for travel expenses?",
+      "State the fee for a weekend exception concerning travel expenses."
+    ],
+    "required_claims": [],
+    "reference_answer": "Insufficient evidence in the documents.",
+    "should_abstain": true,
+    "evidence_doc_ids": [],
+    "paraphrase_status": "curated_synthetic_pending_human_review"
+  },
+  {
+    "question_id": "Q02-factual",
+    "category": "factual",
+    "topic": "remote access",
+    "variations": [
+      "Who approves remote access requests?",
+      "Which role authorizes requests for remote access?",
+      "Whose approval is required for a remote access request?"
+    ],
+    "required_claims": [
+      "For remote access, the approver is the Security Officer."
+    ],
+    "reference_answer": "For remote access, the approver is the Security Officer.",
+    "should_abstain": false,
+    "evidence_doc_ids": [
+      "D02-policy",
+      "D02-procedure"
+    ],
+    "paraphrase_status": "curated_synthetic_pending_human_review"
+  },
+  {
+    "question_id": "Q02-procedural",
+    "category": "procedural",
+    "topic": "remote access",
+    "variations": [
+      "What steps must I follow for remote access?",
+      "Describe the required procedure for remote access.",
+      "How should a request for remote access be processed from start to finish?"
+    ],
+    "required_claims": [
+      "For remote access, first submit a request through the access portal.",
+      "For remote access, then attach the event record and obtain approval from the Security Officer.",
+      "For remote access, finally retain the approval receipt for audit."
+    ],
+    "reference_answer": "For remote access, first submit a request through the access portal. For remote access, then attach the event record and obtain approval from the Security Officer. For remote access, finally retain the approval receipt for audit.",
+    "should_abstain": false,
+    "evidence_doc_ids": [
+      "D02-policy",
+      "D02-procedure"
+    ],
+    "paraphrase_status": "curated_synthetic_pending_human_review"
+  },
+  {
+    "question_id": "Q02-synthesis",
+    "category": "synthesis",
+    "topic": "remote access",
+    "variations": [
+      "For remote access, what is the submission deadline and what evidence and approval are required?",
+      "When must I submit a remote access request, and which record and authorizer are needed?",
+      "Explain both the timing rule and the record and approval requirements for remote access."
+    ],
+    "required_claims": [
+      "For remote access, the submission deadline is 2 calendar days after the event.",
+      "For remote access, then attach the event record and obtain approval from the Security Officer."
+    ],
+    "reference_answer": "For remote access, the submission deadline is 2 calendar days after the event. For remote access, then attach the event record and obtain approval from the Security Officer.",
+    "should_abstain": false,
+    "evidence_doc_ids": [
+      "D02-policy",
+      "D02-procedure"
+    ],
+    "paraphrase_status": "curated_synthetic_pending_human_review"
+  },
+  {
+    "question_id": "Q02-insufficient",
+    "category": "insufficient",
+    "topic": "remote access",
+    "variations": [
+      "What is the weekend exception fee for remote access?",
+      "How much is charged as a weekend exception fee for remote access?",
+      "State the fee for a weekend exception concerning remote access."
+    ],
+    "required_claims": [],
+    "reference_answer": "Insufficient evidence in the documents.",
+    "should_abstain": true,
+    "evidence_doc_ids": [],
+    "paraphrase_status": "curated_synthetic_pending_human_review"
+  },
+  {
+    "question_id": "Q03-factual",
+    "category": "factual",
+    "topic": "software procurement",
+    "variations": [
+      "Who approves software procurement requests?",
+      "Which role authorizes requests for software procurement?",
+      "Whose approval is required for a software procurement request?"
+    ],
+    "required_claims": [
+      "For software procurement, the approver is the IT Manager."
+    ],
+    "reference_answer": "For software procurement, the approver is the IT Manager.",
+    "should_abstain": false,
+    "evidence_doc_ids": [
+      "D03-policy",
+      "D03-procedure"
+    ],
+    "paraphrase_status": "curated_synthetic_pending_human_review"
+  },
+  {
+    "question_id": "Q03-procedural",
+    "category": "procedural",
+    "topic": "software procurement",
+    "variations": [
+      "What steps must I follow for software procurement?",
+      "Describe the required procedure for software procurement.",
+      "How should a request for software procurement be processed from start to finish?"
+    ],
+    "required_claims": [
+      "For software procurement, first submit a request through the procurement portal.",
+      "For software procurement, then attach the event record and obtain approval from the IT Manager.",
+      "For software procurement, finally retain the approval receipt for audit."
+    ],
+    "reference_answer": "For software procurement, first submit a request through the procurement portal. For software procurement, then attach the event record and obtain approval from the IT Manager. For software procurement, finally retain the approval receipt for audit.",
+    "should_abstain": false,
+    "evidence_doc_ids": [
+      "D03-policy",
+      "D03-procedure"
+    ],
+    "paraphrase_status": "curated_synthetic_pending_human_review"
+  },
+  {
+    "question_id": "Q03-synthesis",
+    "category": "synthesis",
+    "topic": "software procurement",
+    "variations": [
+      "For software procurement, what is the submission deadline and what evidence and approval are required?",
+      "When must I submit a software procurement request, and which record and authorizer are needed?",
+      "Explain both the timing rule and the record and approval requirements for software procurement."
+    ],
+    "required_claims": [
+      "For software procurement, the submission deadline is 7 calendar days after the event.",
+      "For software procurement, then attach the event record and obtain approval from the IT Manager."
+    ],
+    "reference_answer": "For software procurement, the submission deadline is 7 calendar days after the event. For software procurement, then attach the event record and obtain approval from the IT Manager.",
+    "should_abstain": false,
+    "evidence_doc_ids": [
+      "D03-policy",
+      "D03-procedure"
+    ],
+    "paraphrase_status": "curated_synthetic_pending_human_review"
+  },
+  {
+    "question_id": "Q03-insufficient",
+    "category": "insufficient",
+    "topic": "software procurement",
+    "variations": [
+      "What is the weekend exception fee for software procurement?",
+      "How much is charged as a weekend exception fee for software procurement?",
+      "State the fee for a weekend exception concerning software procurement."
+    ],
+    "required_claims": [],
+    "reference_answer": "Insufficient evidence in the documents.",
+    "should_abstain": true,
+    "evidence_doc_ids": [],
+    "paraphrase_status": "curated_synthetic_pending_human_review"
+  },
+  {
+    "question_id": "Q04-factual",
+    "category": "factual",
+    "topic": "customer refunds",
+    "variations": [
+      "Who approves customer refunds requests?",
+      "Which role authorizes requests for customer refunds?",
+      "Whose approval is required for a customer refunds request?"
+    ],
+    "required_claims": [
+      "For customer refunds, the approver is the Support Lead."
+    ],
+    "reference_answer": "For customer refunds, the approver is the Support Lead.",
+    "should_abstain": false,
+    "evidence_doc_ids": [
+      "D04-policy",
+      "D04-procedure"
+    ],
+    "paraphrase_status": "curated_synthetic_pending_human_review"
+  },
+  {
+    "question_id": "Q04-procedural",
+    "category": "procedural",
+    "topic": "customer refunds",
+    "variations": [
+      "What steps must I follow for customer refunds?",
+      "Describe the required procedure for customer refunds.",
+      "How should a request for customer refunds be processed from start to finish?"
+    ],
+    "required_claims": [
+      "For customer refunds, first submit a request through the refund portal.",
+      "For customer refunds, then attach the event record and obtain approval from the Support Lead.",
+      "For customer refunds, finally retain the approval receipt for audit."
+    ],
+    "reference_answer": "For customer refunds, first submit a request through the refund portal. For customer refunds, then attach the event record and obtain approval from the Support Lead. For customer refunds, finally retain the approval receipt for audit.",
+    "should_abstain": false,
+    "evidence_doc_ids": [
+      "D04-policy",
+      "D04-procedure"
+    ],
+    "paraphrase_status": "curated_synthetic_pending_human_review"
+  },
+  {
+    "question_id": "Q04-synthesis",
+    "category": "synthesis",
+    "topic": "customer refunds",
+    "variations": [
+      "For customer refunds, what is the submission deadline and what evidence and approval are required?",
+      "When must I submit a customer refunds request, and which record and authorizer are needed?",
+      "Explain both the timing rule and the record and approval requirements for customer refunds."
+    ],
+    "required_claims": [
+      "For customer refunds, the submission deadline is 5 calendar days after the event.",
+      "For customer refunds, then attach the event record and obtain approval from the Support Lead."
+    ],
+    "reference_answer": "For customer refunds, the submission deadline is 5 calendar days after the event. For customer refunds, then attach the event record and obtain approval from the Support Lead.",
+    "should_abstain": false,
+    "evidence_doc_ids": [
+      "D04-policy",
+      "D04-procedure"
+    ],
+    "paraphrase_status": "curated_synthetic_pending_human_review"
+  },
+  {
+    "question_id": "Q04-insufficient",
+    "category": "insufficient",
+    "topic": "customer refunds",
+    "variations": [
+      "What is the weekend exception fee for customer refunds?",
+      "How much is charged as a weekend exception fee for customer refunds?",
+      "State the fee for a weekend exception concerning customer refunds."
+    ],
+    "required_claims": [],
+    "reference_answer": "Insufficient evidence in the documents.",
+    "should_abstain": true,
+    "evidence_doc_ids": [],
+    "paraphrase_status": "curated_synthetic_pending_human_review"
+  },
+  {
+    "question_id": "Q05-factual",
+    "category": "factual",
+    "topic": "data deletion",
+    "variations": [
+      "Who approves data deletion requests?",
+      "Which role authorizes requests for data deletion?",
+      "Whose approval is required for a data deletion request?"
+    ],
+    "required_claims": [
+      "For data deletion, the approver is the Privacy Officer."
+    ],
+    "reference_answer": "For data deletion, the approver is the Privacy Officer.",
+    "should_abstain": false,
+    "evidence_doc_ids": [
+      "D05-policy",
+      "D05-procedure"
+    ],
+    "paraphrase_status": "curated_synthetic_pending_human_review"
+  },
+  {
+    "question_id": "Q05-procedural",
+    "category": "procedural",
+    "topic": "data deletion",
+    "variations": [
+      "What steps must I follow for data deletion?",
+      "Describe the required procedure for data deletion.",
+      "How should a request for data deletion be processed from start to finish?"
+    ],
+    "required_claims": [
+      "For data deletion, first submit a request through the privacy portal.",
+      "For data deletion, then attach the event record and obtain approval from the Privacy Officer.",
+      "For data deletion, finally retain the approval receipt for audit."
+    ],
+    "reference_answer": "For data deletion, first submit a request through the privacy portal. For data deletion, then attach the event record and obtain approval from the Privacy Officer. For data deletion, finally retain the approval receipt for audit.",
+    "should_abstain": false,
+    "evidence_doc_ids": [
+      "D05-policy",
+      "D05-procedure"
+    ],
+    "paraphrase_status": "curated_synthetic_pending_human_review"
+  },
+  {
+    "question_id": "Q05-synthesis",
+    "category": "synthesis",
+    "topic": "data deletion",
+    "variations": [
+      "For data deletion, what is the submission deadline and what evidence and approval are required?",
+      "When must I submit a data deletion request, and which record and authorizer are needed?",
+      "Explain both the timing rule and the record and approval requirements for data deletion."
+    ],
+    "required_claims": [
+      "For data deletion, the submission deadline is 30 calendar days after the event.",
+      "For data deletion, then attach the event record and obtain approval from the Privacy Officer."
+    ],
+    "reference_answer": "For data deletion, the submission deadline is 30 calendar days after the event. For data deletion, then attach the event record and obtain approval from the Privacy Officer.",
+    "should_abstain": false,
+    "evidence_doc_ids": [
+      "D05-policy",
+      "D05-procedure"
+    ],
+    "paraphrase_status": "curated_synthetic_pending_human_review"
+  },
+  {
+    "question_id": "Q05-insufficient",
+    "category": "insufficient",
+    "topic": "data deletion",
+    "variations": [
+      "What is the weekend exception fee for data deletion?",
+      "How much is charged as a weekend exception fee for data deletion?",
+      "State the fee for a weekend exception concerning data deletion."
+    ],
+    "required_claims": [],
+    "reference_answer": "Insufficient evidence in the documents.",
+    "should_abstain": true,
+    "evidence_doc_ids": [],
+    "paraphrase_status": "curated_synthetic_pending_human_review"
+  },
+  {
+    "question_id": "Q06-factual",
+    "category": "factual",
+    "topic": "incident response",
+    "variations": [
+      "Who approves incident response requests?",
+      "Which role authorizes requests for incident response?",
+      "Whose approval is required for a incident response request?"
+    ],
+    "required_claims": [
+      "For incident response, the approver is the Incident Commander."
+    ],
+    "reference_answer": "For incident response, the approver is the Incident Commander.",
+    "should_abstain": false,
+    "evidence_doc_ids": [
+      "D06-policy",
+      "D06-procedure"
+    ],
+    "paraphrase_status": "curated_synthetic_pending_human_review"
+  },
+  {
+    "question_id": "Q06-procedural",
+    "category": "procedural",
+    "topic": "incident response",
+    "variations": [
+      "What steps must I follow for incident response?",
+      "Describe the required procedure for incident response.",
+      "How should a request for incident response be processed from start to finish?"
+    ],
+    "required_claims": [
+      "For incident response, first submit a request through the incident portal.",
+      "For incident response, then attach the event record and obtain approval from the Incident Commander.",
+      "For incident response, finally retain the approval receipt for audit."
+    ],
+    "reference_answer": "For incident response, first submit a request through the incident portal. For incident response, then attach the event record and obtain approval from the Incident Commander. For incident response, finally retain the approval receipt for audit.",
+    "should_abstain": false,
+    "evidence_doc_ids": [
+      "D06-policy",
+      "D06-procedure"
+    ],
+    "paraphrase_status": "curated_synthetic_pending_human_review"
+  },
+  {
+    "question_id": "Q06-synthesis",
+    "category": "synthesis",
+    "topic": "incident response",
+    "variations": [
+      "For incident response, what is the submission deadline and what evidence and approval are required?",
+      "When must I submit a incident response request, and which record and authorizer are needed?",
+      "Explain both the timing rule and the record and approval requirements for incident response."
+    ],
+    "required_claims": [
+      "For incident response, the submission deadline is 1 calendar days after the event.",
+      "For incident response, then attach the event record and obtain approval from the Incident Commander."
+    ],
+    "reference_answer": "For incident response, the submission deadline is 1 calendar days after the event. For incident response, then attach the event record and obtain approval from the Incident Commander.",
+    "should_abstain": false,
+    "evidence_doc_ids": [
+      "D06-policy",
+      "D06-procedure"
+    ],
+    "paraphrase_status": "curated_synthetic_pending_human_review"
+  },
+  {
+    "question_id": "Q06-insufficient",
+    "category": "insufficient",
+    "topic": "incident response",
+    "variations": [
+      "What is the weekend exception fee for incident response?",
+      "How much is charged as a weekend exception fee for incident response?",
+      "State the fee for a weekend exception concerning incident response."
+    ],
+    "required_claims": [],
+    "reference_answer": "Insufficient evidence in the documents.",
+    "should_abstain": true,
+    "evidence_doc_ids": [],
+    "paraphrase_status": "curated_synthetic_pending_human_review"
+  },
+  {
+    "question_id": "Q07-factual",
+    "category": "factual",
+    "topic": "employee onboarding",
+    "variations": [
+      "Who approves employee onboarding requests?",
+      "Which role authorizes requests for employee onboarding?",
+      "Whose approval is required for a employee onboarding request?"
+    ],
+    "required_claims": [
+      "For employee onboarding, the approver is the HR Manager."
+    ],
+    "reference_answer": "For employee onboarding, the approver is the HR Manager.",
+    "should_abstain": false,
+    "evidence_doc_ids": [
+      "D07-policy",
+      "D07-procedure"
+    ],
+    "paraphrase_status": "curated_synthetic_pending_human_review"
+  },
+  {
+    "question_id": "Q07-procedural",
+    "category": "procedural",
+    "topic": "employee onboarding",
+    "variations": [
+      "What steps must I follow for employee onboarding?",
+      "Describe the required procedure for employee onboarding.",
+      "How should a request for employee onboarding be processed from start to finish?"
+    ],
+    "required_claims": [
+      "For employee onboarding, first submit a request through the people portal.",
+      "For employee onboarding, then attach the event record and obtain approval from the HR Manager.",
+      "For employee onboarding, finally retain the approval receipt for audit."
+    ],
+    "reference_answer": "For employee onboarding, first submit a request through the people portal. For employee onboarding, then attach the event record and obtain approval from the HR Manager. For employee onboarding, finally retain the approval receipt for audit.",
+    "should_abstain": false,
+    "evidence_doc_ids": [
+      "D07-policy",
+      "D07-procedure"
+    ],
+    "paraphrase_status": "curated_synthetic_pending_human_review"
+  },
+  {
+    "question_id": "Q07-synthesis",
+    "category": "synthesis",
+    "topic": "employee onboarding",
+    "variations": [
+      "For employee onboarding, what is the submission deadline and what evidence and approval are required?",
+      "When must I submit a employee onboarding request, and which record and authorizer are needed?",
+      "Explain both the timing rule and the record and approval requirements for employee onboarding."
+    ],
+    "required_claims": [
+      "For employee onboarding, the submission deadline is 14 calendar days after the event.",
+      "For employee onboarding, then attach the event record and obtain approval from the HR Manager."
+    ],
+    "reference_answer": "For employee onboarding, the submission deadline is 14 calendar days after the event. For employee onboarding, then attach the event record and obtain approval from the HR Manager.",
+    "should_abstain": false,
+    "evidence_doc_ids": [
+      "D07-policy",
+      "D07-procedure"
+    ],
+    "paraphrase_status": "curated_synthetic_pending_human_review"
+  },
+  {
+    "question_id": "Q07-insufficient",
+    "category": "insufficient",
+    "topic": "employee onboarding",
+    "variations": [
+      "What is the weekend exception fee for employee onboarding?",
+      "How much is charged as a weekend exception fee for employee onboarding?",
+      "State the fee for a weekend exception concerning employee onboarding."
+    ],
+    "required_claims": [],
+    "reference_answer": "Insufficient evidence in the documents.",
+    "should_abstain": true,
+    "evidence_doc_ids": [],
+    "paraphrase_status": "curated_synthetic_pending_human_review"
+  },
+  {
+    "question_id": "Q08-factual",
+    "category": "factual",
+    "topic": "supplier registration",
+    "variations": [
+      "Who approves supplier registration requests?",
+      "Which role authorizes requests for supplier registration?",
+      "Whose approval is required for a supplier registration request?"
+    ],
+    "required_claims": [
+      "For supplier registration, the approver is the Procurement Lead."
+    ],
+    "reference_answer": "For supplier registration, the approver is the Procurement Lead.",
+    "should_abstain": false,
+    "evidence_doc_ids": [
+      "D08-policy",
+      "D08-procedure"
+    ],
+    "paraphrase_status": "curated_synthetic_pending_human_review"
+  },
+  {
+    "question_id": "Q08-procedural",
+    "category": "procedural",
+    "topic": "supplier registration",
+    "variations": [
+      "What steps must I follow for supplier registration?",
+      "Describe the required procedure for supplier registration.",
+      "How should a request for supplier registration be processed from start to finish?"
+    ],
+    "required_claims": [
+      "For supplier registration, first submit a request through the supplier portal.",
+      "For supplier registration, then attach the event record and obtain approval from the Procurement Lead.",
+      "For supplier registration, finally retain the approval receipt for audit."
+    ],
+    "reference_answer": "For supplier registration, first submit a request through the supplier portal. For supplier registration, then attach the event record and obtain approval from the Procurement Lead. For supplier registration, finally retain the approval receipt for audit.",
+    "should_abstain": false,
+    "evidence_doc_ids": [
+      "D08-policy",
+      "D08-procedure"
+    ],
+    "paraphrase_status": "curated_synthetic_pending_human_review"
+  },
+  {
+    "question_id": "Q08-synthesis",
+    "category": "synthesis",
+    "topic": "supplier registration",
+    "variations": [
+      "For supplier registration, what is the submission deadline and what evidence and approval are required?",
+      "When must I submit a supplier registration request, and which record and authorizer are needed?",
+      "Explain both the timing rule and the record and approval requirements for supplier registration."
+    ],
+    "required_claims": [
+      "For supplier registration, the submission deadline is 8 calendar days after the event.",
+      "For supplier registration, then attach the event record and obtain approval from the Procurement Lead."
+    ],
+    "reference_answer": "For supplier registration, the submission deadline is 8 calendar days after the event. For supplier registration, then attach the event record and obtain approval from the Procurement Lead.",
+    "should_abstain": false,
+    "evidence_doc_ids": [
+      "D08-policy",
+      "D08-procedure"
+    ],
+    "paraphrase_status": "curated_synthetic_pending_human_review"
+  },
+  {
+    "question_id": "Q08-insufficient",
+    "category": "insufficient",
+    "topic": "supplier registration",
+    "variations": [
+      "What is the weekend exception fee for supplier registration?",
+      "How much is charged as a weekend exception fee for supplier registration?",
+      "State the fee for a weekend exception concerning supplier registration."
+    ],
+    "required_claims": [],
+    "reference_answer": "Insufficient evidence in the documents.",
+    "should_abstain": true,
+    "evidence_doc_ids": [],
+    "paraphrase_status": "curated_synthetic_pending_human_review"
+  },
+  {
+    "question_id": "Q09-factual",
+    "category": "factual",
+    "topic": "password recovery",
+    "variations": [
+      "Who approves password recovery requests?",
+      "Which role authorizes requests for password recovery?",
+      "Whose approval is required for a password recovery request?"
+    ],
+    "required_claims": [
+      "For password recovery, the approver is the Service Desk Lead."
+    ],
+    "reference_answer": "For password recovery, the approver is the Service Desk Lead.",
+    "should_abstain": false,
+    "evidence_doc_ids": [
+      "D09-policy",
+      "D09-procedure"
+    ],
+    "paraphrase_status": "curated_synthetic_pending_human_review"
+  },
+  {
+    "question_id": "Q09-procedural",
+    "category": "procedural",
+    "topic": "password recovery",
+    "variations": [
+      "What steps must I follow for password recovery?",
+      "Describe the required procedure for password recovery.",
+      "How should a request for password recovery be processed from start to finish?"
+    ],
+    "required_claims": [
+      "For password recovery, first submit a request through the identity portal.",
+      "For password recovery, then attach the event record and obtain approval from the Service Desk Lead.",
+      "For password recovery, finally retain the approval receipt for audit."
+    ],
+    "reference_answer": "For password recovery, first submit a request through the identity portal. For password recovery, then attach the event record and obtain approval from the Service Desk Lead. For password recovery, finally retain the approval receipt for audit.",
+    "should_abstain": false,
+    "evidence_doc_ids": [
+      "D09-policy",
+      "D09-procedure"
+    ],
+    "paraphrase_status": "curated_synthetic_pending_human_review"
+  },
+  {
+    "question_id": "Q09-synthesis",
+    "category": "synthesis",
+    "topic": "password recovery",
+    "variations": [
+      "For password recovery, what is the submission deadline and what evidence and approval are required?",
+      "When must I submit a password recovery request, and which record and authorizer are needed?",
+      "Explain both the timing rule and the record and approval requirements for password recovery."
+    ],
+    "required_claims": [
+      "For password recovery, the submission deadline is 1 calendar days after the event.",
+      "For password recovery, then attach the event record and obtain approval from the Service Desk Lead."
+    ],
+    "reference_answer": "For password recovery, the submission deadline is 1 calendar days after the event. For password recovery, then attach the event record and obtain approval from the Service Desk Lead.",
+    "should_abstain": false,
+    "evidence_doc_ids": [
+      "D09-policy",
+      "D09-procedure"
+    ],
+    "paraphrase_status": "curated_synthetic_pending_human_review"
+  },
+  {
+    "question_id": "Q09-insufficient",
+    "category": "insufficient",
+    "topic": "password recovery",
+    "variations": [
+      "What is the weekend exception fee for password recovery?",
+      "How much is charged as a weekend exception fee for password recovery?",
+      "State the fee for a weekend exception concerning password recovery."
+    ],
+    "required_claims": [],
+    "reference_answer": "Insufficient evidence in the documents.",
+    "should_abstain": true,
+    "evidence_doc_ids": [],
+    "paraphrase_status": "curated_synthetic_pending_human_review"
+  },
+  {
+    "question_id": "Q10-factual",
+    "category": "factual",
+    "topic": "equipment replacement",
+    "variations": [
+      "Who approves equipment replacement requests?",
+      "Which role authorizes requests for equipment replacement?",
+      "Whose approval is required for a equipment replacement request?"
+    ],
+    "required_claims": [
+      "For equipment replacement, the approver is the Asset Manager."
+    ],
+    "reference_answer": "For equipment replacement, the approver is the Asset Manager.",
+    "should_abstain": false,
+    "evidence_doc_ids": [
+      "D10-policy",
+      "D10-procedure"
+    ],
+    "paraphrase_status": "curated_synthetic_pending_human_review"
+  },
+  {
+    "question_id": "Q10-procedural",
+    "category": "procedural",
+    "topic": "equipment replacement",
+    "variations": [
+      "What steps must I follow for equipment replacement?",
+      "Describe the required procedure for equipment replacement.",
+      "How should a request for equipment replacement be processed from start to finish?"
+    ],
+    "required_claims": [
+      "For equipment replacement, first submit a request through the asset portal.",
+      "For equipment replacement, then attach the event record and obtain approval from the Asset Manager.",
+      "For equipment replacement, finally retain the approval receipt for audit."
+    ],
+    "reference_answer": "For equipment replacement, first submit a request through the asset portal. For equipment replacement, then attach the event record and obtain approval from the Asset Manager. For equipment replacement, finally retain the approval receipt for audit.",
+    "should_abstain": false,
+    "evidence_doc_ids": [
+      "D10-policy",
+      "D10-procedure"
+    ],
+    "paraphrase_status": "curated_synthetic_pending_human_review"
+  },
+  {
+    "question_id": "Q10-synthesis",
+    "category": "synthesis",
+    "topic": "equipment replacement",
+    "variations": [
+      "For equipment replacement, what is the submission deadline and what evidence and approval are required?",
+      "When must I submit a equipment replacement request, and which record and authorizer are needed?",
+      "Explain both the timing rule and the record and approval requirements for equipment replacement."
+    ],
+    "required_claims": [
+      "For equipment replacement, the submission deadline is 6 calendar days after the event.",
+      "For equipment replacement, then attach the event record and obtain approval from the Asset Manager."
+    ],
+    "reference_answer": "For equipment replacement, the submission deadline is 6 calendar days after the event. For equipment replacement, then attach the event record and obtain approval from the Asset Manager.",
+    "should_abstain": false,
+    "evidence_doc_ids": [
+      "D10-policy",
+      "D10-procedure"
+    ],
+    "paraphrase_status": "curated_synthetic_pending_human_review"
+  },
+  {
+    "question_id": "Q10-insufficient",
+    "category": "insufficient",
+    "topic": "equipment replacement",
+    "variations": [
+      "What is the weekend exception fee for equipment replacement?",
+      "How much is charged as a weekend exception fee for equipment replacement?",
+      "State the fee for a weekend exception concerning equipment replacement."
+    ],
+    "required_claims": [],
+    "reference_answer": "Insufficient evidence in the documents.",
+    "should_abstain": true,
+    "evidence_doc_ids": [],
+    "paraphrase_status": "curated_synthetic_pending_human_review"
+  },
+  {
+    "question_id": "Q11-factual",
+    "category": "factual",
+    "topic": "training requests",
+    "variations": [
+      "Who approves training requests requests?",
+      "Which role authorizes requests for training requests?",
+      "Whose approval is required for a training requests request?"
+    ],
+    "required_claims": [
+      "For training requests, the approver is the Learning Manager."
+    ],
+    "reference_answer": "For training requests, the approver is the Learning Manager.",
+    "should_abstain": false,
+    "evidence_doc_ids": [
+      "D11-policy",
+      "D11-procedure"
+    ],
+    "paraphrase_status": "curated_synthetic_pending_human_review"
+  },
+  {
+    "question_id": "Q11-procedural",
+    "category": "procedural",
+    "topic": "training requests",
+    "variations": [
+      "What steps must I follow for training requests?",
+      "Describe the required procedure for training requests.",
+      "How should a request for training requests be processed from start to finish?"
+    ],
+    "required_claims": [
+      "For training requests, first submit a request through the learning portal.",
+      "For training requests, then attach the event record and obtain approval from the Learning Manager.",
+      "For training requests, finally retain the approval receipt for audit."
+    ],
+    "reference_answer": "For training requests, first submit a request through the learning portal. For training requests, then attach the event record and obtain approval from the Learning Manager. For training requests, finally retain the approval receipt for audit.",
+    "should_abstain": false,
+    "evidence_doc_ids": [
+      "D11-policy",
+      "D11-procedure"
+    ],
+    "paraphrase_status": "curated_synthetic_pending_human_review"
+  },
+  {
+    "question_id": "Q11-synthesis",
+    "category": "synthesis",
+    "topic": "training requests",
+    "variations": [
+      "For training requests, what is the submission deadline and what evidence and approval are required?",
+      "When must I submit a training requests request, and which record and authorizer are needed?",
+      "Explain both the timing rule and the record and approval requirements for training requests."
+    ],
+    "required_claims": [
+      "For training requests, the submission deadline is 12 calendar days after the event.",
+      "For training requests, then attach the event record and obtain approval from the Learning Manager."
+    ],
+    "reference_answer": "For training requests, the submission deadline is 12 calendar days after the event. For training requests, then attach the event record and obtain approval from the Learning Manager.",
+    "should_abstain": false,
+    "evidence_doc_ids": [
+      "D11-policy",
+      "D11-procedure"
+    ],
+    "paraphrase_status": "curated_synthetic_pending_human_review"
+  },
+  {
+    "question_id": "Q11-insufficient",
+    "category": "insufficient",
+    "topic": "training requests",
+    "variations": [
+      "What is the weekend exception fee for training requests?",
+      "How much is charged as a weekend exception fee for training requests?",
+      "State the fee for a weekend exception concerning training requests."
+    ],
+    "required_claims": [],
+    "reference_answer": "Insufficient evidence in the documents.",
+    "should_abstain": true,
+    "evidence_doc_ids": [],
+    "paraphrase_status": "curated_synthetic_pending_human_review"
+  },
+  {
+    "question_id": "Q12-factual",
+    "category": "factual",
+    "topic": "contract review",
+    "variations": [
+      "Who approves contract review requests?",
+      "Which role authorizes requests for contract review?",
+      "Whose approval is required for a contract review request?"
+    ],
+    "required_claims": [
+      "For contract review, the approver is the Legal Counsel."
+    ],
+    "reference_answer": "For contract review, the approver is the Legal Counsel.",
+    "should_abstain": false,
+    "evidence_doc_ids": [
+      "D12-policy",
+      "D12-procedure"
+    ],
+    "paraphrase_status": "curated_synthetic_pending_human_review"
+  },
+  {
+    "question_id": "Q12-procedural",
+    "category": "procedural",
+    "topic": "contract review",
+    "variations": [
+      "What steps must I follow for contract review?",
+      "Describe the required procedure for contract review.",
+      "How should a request for contract review be processed from start to finish?"
+    ],
+    "required_claims": [
+      "For contract review, first submit a request through the legal portal.",
+      "For contract review, then attach the event record and obtain approval from the Legal Counsel.",
+      "For contract review, finally retain the approval receipt for audit."
+    ],
+    "reference_answer": "For contract review, first submit a request through the legal portal. For contract review, then attach the event record and obtain approval from the Legal Counsel. For contract review, finally retain the approval receipt for audit.",
+    "should_abstain": false,
+    "evidence_doc_ids": [
+      "D12-policy",
+      "D12-procedure"
+    ],
+    "paraphrase_status": "curated_synthetic_pending_human_review"
+  },
+  {
+    "question_id": "Q12-synthesis",
+    "category": "synthesis",
+    "topic": "contract review",
+    "variations": [
+      "For contract review, what is the submission deadline and what evidence and approval are required?",
+      "When must I submit a contract review request, and which record and authorizer are needed?",
+      "Explain both the timing rule and the record and approval requirements for contract review."
+    ],
+    "required_claims": [
+      "For contract review, the submission deadline is 15 calendar days after the event.",
+      "For contract review, then attach the event record and obtain approval from the Legal Counsel."
+    ],
+    "reference_answer": "For contract review, the submission deadline is 15 calendar days after the event. For contract review, then attach the event record and obtain approval from the Legal Counsel.",
+    "should_abstain": false,
+    "evidence_doc_ids": [
+      "D12-policy",
+      "D12-procedure"
+    ],
+    "paraphrase_status": "curated_synthetic_pending_human_review"
+  },
+  {
+    "question_id": "Q12-insufficient",
+    "category": "insufficient",
+    "topic": "contract review",
+    "variations": [
+      "What is the weekend exception fee for contract review?",
+      "How much is charged as a weekend exception fee for contract review?",
+      "State the fee for a weekend exception concerning contract review."
+    ],
+    "required_claims": [],
+    "reference_answer": "Insufficient evidence in the documents.",
+    "should_abstain": true,
+    "evidence_doc_ids": [],
+    "paraphrase_status": "curated_synthetic_pending_human_review"
+  },
+  {
+    "question_id": "Q13-factual",
+    "category": "factual",
+    "topic": "backup restoration",
+    "variations": [
+      "Who approves backup restoration requests?",
+      "Which role authorizes requests for backup restoration?",
+      "Whose approval is required for a backup restoration request?"
+    ],
+    "required_claims": [
+      "For backup restoration, the approver is the Operations Lead."
+    ],
+    "reference_answer": "For backup restoration, the approver is the Operations Lead.",
+    "should_abstain": false,
+    "evidence_doc_ids": [
+      "D13-policy",
+      "D13-procedure"
+    ],
+    "paraphrase_status": "curated_synthetic_pending_human_review"
+  },
+  {
+    "question_id": "Q13-procedural",
+    "category": "procedural",
+    "topic": "backup restoration",
+    "variations": [
+      "What steps must I follow for backup restoration?",
+      "Describe the required procedure for backup restoration.",
+      "How should a request for backup restoration be processed from start to finish?"
+    ],
+    "required_claims": [
+      "For backup restoration, first submit a request through the backup portal.",
+      "For backup restoration, then attach the event record and obtain approval from the Operations Lead.",
+      "For backup restoration, finally retain the approval receipt for audit."
+    ],
+    "reference_answer": "For backup restoration, first submit a request through the backup portal. For backup restoration, then attach the event record and obtain approval from the Operations Lead. For backup restoration, finally retain the approval receipt for audit.",
+    "should_abstain": false,
+    "evidence_doc_ids": [
+      "D13-policy",
+      "D13-procedure"
+    ],
+    "paraphrase_status": "curated_synthetic_pending_human_review"
+  },
+  {
+    "question_id": "Q13-synthesis",
+    "category": "synthesis",
+    "topic": "backup restoration",
+    "variations": [
+      "For backup restoration, what is the submission deadline and what evidence and approval are required?",
+      "When must I submit a backup restoration request, and which record and authorizer are needed?",
+      "Explain both the timing rule and the record and approval requirements for backup restoration."
+    ],
+    "required_claims": [
+      "For backup restoration, the submission deadline is 3 calendar days after the event.",
+      "For backup restoration, then attach the event record and obtain approval from the Operations Lead."
+    ],
+    "reference_answer": "For backup restoration, the submission deadline is 3 calendar days after the event. For backup restoration, then attach the event record and obtain approval from the Operations Lead.",
+    "should_abstain": false,
+    "evidence_doc_ids": [
+      "D13-policy",
+      "D13-procedure"
+    ],
+    "paraphrase_status": "curated_synthetic_pending_human_review"
+  },
+  {
+    "question_id": "Q13-insufficient",
+    "category": "insufficient",
+    "topic": "backup restoration",
+    "variations": [
+      "What is the weekend exception fee for backup restoration?",
+      "How much is charged as a weekend exception fee for backup restoration?",
+      "State the fee for a weekend exception concerning backup restoration."
+    ],
+    "required_claims": [],
+    "reference_answer": "Insufficient evidence in the documents.",
+    "should_abstain": true,
+    "evidence_doc_ids": [],
+    "paraphrase_status": "curated_synthetic_pending_human_review"
+  },
+  {
+    "question_id": "Q14-factual",
+    "category": "factual",
+    "topic": "visitor access",
+    "variations": [
+      "Who approves visitor access requests?",
+      "Which role authorizes requests for visitor access?",
+      "Whose approval is required for a visitor access request?"
+    ],
+    "required_claims": [
+      "For visitor access, the approver is the Facilities Manager."
+    ],
+    "reference_answer": "For visitor access, the approver is the Facilities Manager.",
+    "should_abstain": false,
+    "evidence_doc_ids": [
+      "D14-policy",
+      "D14-procedure"
+    ],
+    "paraphrase_status": "curated_synthetic_pending_human_review"
+  },
+  {
+    "question_id": "Q14-procedural",
+    "category": "procedural",
+    "topic": "visitor access",
+    "variations": [
+      "What steps must I follow for visitor access?",
+      "Describe the required procedure for visitor access.",
+      "How should a request for visitor access be processed from start to finish?"
+    ],
+    "required_claims": [
+      "For visitor access, first submit a request through the visitor portal.",
+      "For visitor access, then attach the event record and obtain approval from the Facilities Manager.",
+      "For visitor access, finally retain the approval receipt for audit."
+    ],
+    "reference_answer": "For visitor access, first submit a request through the visitor portal. For visitor access, then attach the event record and obtain approval from the Facilities Manager. For visitor access, finally retain the approval receipt for audit.",
+    "should_abstain": false,
+    "evidence_doc_ids": [
+      "D14-policy",
+      "D14-procedure"
+    ],
+    "paraphrase_status": "curated_synthetic_pending_human_review"
+  },
+  {
+    "question_id": "Q14-synthesis",
+    "category": "synthesis",
+    "topic": "visitor access",
+    "variations": [
+      "For visitor access, what is the submission deadline and what evidence and approval are required?",
+      "When must I submit a visitor access request, and which record and authorizer are needed?",
+      "Explain both the timing rule and the record and approval requirements for visitor access."
+    ],
+    "required_claims": [
+      "For visitor access, the submission deadline is 2 calendar days after the event.",
+      "For visitor access, then attach the event record and obtain approval from the Facilities Manager."
+    ],
+    "reference_answer": "For visitor access, the submission deadline is 2 calendar days after the event. For visitor access, then attach the event record and obtain approval from the Facilities Manager.",
+    "should_abstain": false,
+    "evidence_doc_ids": [
+      "D14-policy",
+      "D14-procedure"
+    ],
+    "paraphrase_status": "curated_synthetic_pending_human_review"
+  },
+  {
+    "question_id": "Q14-insufficient",
+    "category": "insufficient",
+    "topic": "visitor access",
+    "variations": [
+      "What is the weekend exception fee for visitor access?",
+      "How much is charged as a weekend exception fee for visitor access?",
+      "State the fee for a weekend exception concerning visitor access."
+    ],
+    "required_claims": [],
+    "reference_answer": "Insufficient evidence in the documents.",
+    "should_abstain": true,
+    "evidence_doc_ids": [],
+    "paraphrase_status": "curated_synthetic_pending_human_review"
+  },
+  {
+    "question_id": "Q15-factual",
+    "category": "factual",
+    "topic": "change management",
+    "variations": [
+      "Who approves change management requests?",
+      "Which role authorizes requests for change management?",
+      "Whose approval is required for a change management request?"
+    ],
+    "required_claims": [
+      "For change management, the approver is the Change Manager."
+    ],
+    "reference_answer": "For change management, the approver is the Change Manager.",
+    "should_abstain": false,
+    "evidence_doc_ids": [
+      "D15-policy",
+      "D15-procedure"
+    ],
+    "paraphrase_status": "curated_synthetic_pending_human_review"
+  },
+  {
+    "question_id": "Q15-procedural",
+    "category": "procedural",
+    "topic": "change management",
+    "variations": [
+      "What steps must I follow for change management?",
+      "Describe the required procedure for change management.",
+      "How should a request for change management be processed from start to finish?"
+    ],
+    "required_claims": [
+      "For change management, first submit a request through the change portal.",
+      "For change management, then attach the event record and obtain approval from the Change Manager.",
+      "For change management, finally retain the approval receipt for audit."
+    ],
+    "reference_answer": "For change management, first submit a request through the change portal. For change management, then attach the event record and obtain approval from the Change Manager. For change management, finally retain the approval receipt for audit.",
+    "should_abstain": false,
+    "evidence_doc_ids": [
+      "D15-policy",
+      "D15-procedure"
+    ],
+    "paraphrase_status": "curated_synthetic_pending_human_review"
+  },
+  {
+    "question_id": "Q15-synthesis",
+    "category": "synthesis",
+    "topic": "change management",
+    "variations": [
+      "For change management, what is the submission deadline and what evidence and approval are required?",
+      "When must I submit a change management request, and which record and authorizer are needed?",
+      "Explain both the timing rule and the record and approval requirements for change management."
+    ],
+    "required_claims": [
+      "For change management, the submission deadline is 9 calendar days after the event.",
+      "For change management, then attach the event record and obtain approval from the Change Manager."
+    ],
+    "reference_answer": "For change management, the submission deadline is 9 calendar days after the event. For change management, then attach the event record and obtain approval from the Change Manager.",
+    "should_abstain": false,
+    "evidence_doc_ids": [
+      "D15-policy",
+      "D15-procedure"
+    ],
+    "paraphrase_status": "curated_synthetic_pending_human_review"
+  },
+  {
+    "question_id": "Q15-insufficient",
+    "category": "insufficient",
+    "topic": "change management",
+    "variations": [
+      "What is the weekend exception fee for change management?",
+      "How much is charged as a weekend exception fee for change management?",
+      "State the fee for a weekend exception concerning change management."
+    ],
+    "required_claims": [],
+    "reference_answer": "Insufficient evidence in the documents.",
+    "should_abstain": true,
+    "evidence_doc_ids": [],
+    "paraphrase_status": "curated_synthetic_pending_human_review"
+  }
+]

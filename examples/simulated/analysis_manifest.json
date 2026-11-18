@@ -1,0 +1,14 @@
+{
+  "rating_source": "simulated",
+  "development_questions": 42,
+  "test_questions": 18,
+  "development_responses": 378,
+  "test_responses": 162,
+  "features_exclude_human_labels": true,
+  "split_disjoint": true,
+  "threshold": 0.5,
+  "bootstrap": "paired question clusters; fixed development fits; percentile 95% CI",
+  "single_class_test": false,
+  "ratings_hash": "1aeb75d45f03b3c4bb5490a1ee62a0ff596d326c671da742d84d615b402a40ea",
+  "features_hash": "e8bad32e4d3d430bf4191273b110e3bd511b667736db5b3a57a7c6caf1014b4c"
+}

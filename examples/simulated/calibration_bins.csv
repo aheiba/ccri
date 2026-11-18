@@ -1,0 +1,16 @@
+bin,lower,upper,count,mean_prediction,fraction_acceptable,method
+0,0.0,0.2,5,0.0,0.0,quality_only
+1,0.2,0.4,12,0.375,0.0,quality_only
+2,0.4,0.6,5,0.5,0.0,quality_only
+3,0.6,0.8,1,0.75,0.0,quality_only
+4,0.8,1.0,139,0.9811151079136691,0.8633093525179856,quality_only
+0,0.0,0.2,35,0.06428571428571428,0.0,consistency_only
+1,0.2,0.4,13,0.28846153846153844,0.5384615384615384,consistency_only
+2,0.4,0.6,5,0.5,1.0,consistency_only
+3,0.6,0.8,59,0.6991525423728814,1.0,consistency_only
+4,0.8,1.0,50,0.92,0.98,consistency_only
+0,0.0,0.2,40,0.05208576719991738,0.0,calibrated_quality_only
+2,0.4,0.6,1,0.5875156318222939,0.0,calibrated_quality_only
+4,0.8,1.0,121,0.9746765597280276,0.9917355371900827,calibrated_quality_only
+0,0.0,0.2,41,0.03818125151853052,0.0,ccri
+4,0.8,1.0,121,0.9905591638383197,0.9917355371900827,ccri

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "One CCRI human or explicitly simulated annotation",
+  "type": "object",
+  "required": ["response_id", "question_id", "rater_id", "source", "acceptable", "correctness", "groundedness", "completeness", "relevance", "notes"],
+  "additionalProperties": false,
+  "properties": {
+    "response_id": {"type": "string", "minLength": 1},
+    "question_id": {"type": "string", "minLength": 1},
+    "rater_id": {"type": "string", "minLength": 1},
+    "source": {"enum": ["human", "simulated"]},
+    "acceptable": {"type": "integer", "enum": [0, 1]},
+    "correctness": {"type": "number", "minimum": 0, "maximum": 1},
+    "groundedness": {"type": "number", "minimum": 0, "maximum": 1},
+    "completeness": {"type": "number", "minimum": 0, "maximum": 1},
+    "relevance": {"type": "number", "minimum": 0, "maximum": 1},
+    "notes": {"type": "string"}
+  }
+}

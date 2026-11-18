@@ -1,0 +1,242 @@
+[
+  {
+    "doc_id": "D01-policy",
+    "version": "1.0",
+    "effective_date": "2026-01-01",
+    "title": "Travel Expenses policy",
+    "text": "# Travel Expenses policy\n\nFor travel expenses, the approver is the Finance Manager.\n\nFor travel expenses, the submission deadline is 10 calendar days after the event.\n\nFor travel expenses, the standard limit is 500 units.\n",
+    "sha256": "dd6bfb073c06e89286837648f134e3d072cf9442eb00d0fe08ce0358a9eff135"
+  },
+  {
+    "doc_id": "D01-procedure",
+    "version": "1.0",
+    "effective_date": "2026-01-01",
+    "title": "Travel Expenses procedure",
+    "text": "# Travel Expenses procedure\n\nFor travel expenses, first submit a request through the expense portal.\n\nFor travel expenses, then attach the event record and obtain approval from the Finance Manager.\n\nFor travel expenses, finally retain the approval receipt for audit.\n",
+    "sha256": "56cc78e7875c6d3393d167cac3cacdcfe93bc1f040c69c02d4bc4ba543adf33e"
+  },
+  {
+    "doc_id": "D02-policy",
+    "version": "1.0",
+    "effective_date": "2026-01-01",
+    "title": "Remote Access policy",
+    "text": "# Remote Access policy\n\nFor remote access, the approver is the Security Officer.\n\nFor remote access, the submission deadline is 2 calendar days after the event.\n\nFor remote access, the standard limit is 24 units.\n",
+    "sha256": "20bf19b9e633f7fb907f17ae5ab99854ed746b609c92f2ee1cd76e71df8ab8b9"
+  },
+  {
+    "doc_id": "D02-procedure",
+    "version": "1.0",
+    "effective_date": "2026-01-01",
+    "title": "Remote Access procedure",
+    "text": "# Remote Access procedure\n\nFor remote access, first submit a request through the access portal.\n\nFor remote access, then attach the event record and obtain approval from the Security Officer.\n\nFor remote access, finally retain the approval receipt for audit.\n",
+    "sha256": "3ca67f68ce9e6aa5bc9df1f744742da66ae041d8cce00af65a8799f6a40b3b1c"
+  },
+  {
+    "doc_id": "D03-policy",
+    "version": "1.0",
+    "effective_date": "2026-01-01",
+    "title": "Software Procurement policy",
+    "text": "# Software Procurement policy\n\nFor software procurement, the approver is the IT Manager.\n\nFor software procurement, the submission deadline is 7 calendar days after the event.\n\nFor software procurement, the standard limit is 1000 units.\n",
+    "sha256": "df6740407454061489403a48256a5d619c5c45d6cdc6e06891a724df166fa505"
+  },
+  {
+    "doc_id": "D03-procedure",
+    "version": "1.0",
+    "effective_date": "2026-01-01",
+    "title": "Software Procurement procedure",
+    "text": "# Software Procurement procedure\n\nFor software procurement, first submit a request through the procurement portal.\n\nFor software procurement, then attach the event record and obtain approval from the IT Manager.\n\nFor software procurement, finally retain the approval receipt for audit.\n",
+    "sha256": "c54b0916ba978956de4ff83004e8bb330397a1777390846ca6b79f1df8896bef"
+  },
+  {
+    "doc_id": "D04-policy",
+    "version": "1.0",
+    "effective_date": "2026-01-01",
+    "title": "Customer Refunds policy",
+    "text": "# Customer Refunds policy\n\nFor customer refunds, the approver is the Support Lead.\n\nFor customer refunds, the submission deadline is 5 calendar days after the event.\n\nFor customer refunds, the standard limit is 250 units.\n",
+    "sha256": "df8b5380cfc313673f045e8bf77f037e8160e50b5505bb462b7f8669a88e2b1c"
+  },
+  {
+    "doc_id": "D04-procedure",
+    "version": "1.0",
+    "effective_date": "2026-01-01",
+    "title": "Customer Refunds procedure",
+    "text": "# Customer Refunds procedure\n\nFor customer refunds, first submit a request through the refund portal.\n\nFor customer refunds, then attach the event record and obtain approval from the Support Lead.\n\nFor customer refunds, finally retain the approval receipt for audit.\n",
+    "sha256": "f45ffa618b9f2c26e685ab1fa703db604223523e85307cca5d19ac21c93f4ea1"
+  },
+  {
+    "doc_id": "D05-policy",
+    "version": "1.0",
+    "effective_date": "2026-01-01",
+    "title": "Data Deletion policy",
+    "text": "# Data Deletion policy\n\nFor data deletion, the approver is the Privacy Officer.\n\nFor data deletion, the submission deadline is 30 calendar days after the event.\n\nFor data deletion, the standard limit is 72 units.\n",
+    "sha256": "fb99acf41ca9045f7e4f733c572e80baa35395c12288122b8b710a3727eba1a9"
+  },
+  {
+    "doc_id": "D05-procedure",
+    "version": "1.0",
+    "effective_date": "2026-01-01",
+    "title": "Data Deletion procedure",
+    "text": "# Data Deletion procedure\n\nFor data deletion, first submit a request through the privacy portal.\n\nFor data deletion, then attach the event record and obtain approval from the Privacy Officer.\n\nFor data deletion, finally retain the approval receipt for audit.\n",
+    "sha256": "ce3eb241590656ca9dc8f17198de854413a60f254de436aba8b2226015187ce7"
+  },
+  {
+    "doc_id": "D06-policy",
+    "version": "1.0",
+    "effective_date": "2026-01-01",
+    "title": "Incident Response policy",
+    "text": "# Incident Response policy\n\nFor incident response, the approver is the Incident Commander.\n\nFor incident response, the submission deadline is 1 calendar days after the event.\n\nFor incident response, the standard limit is 4 units.\n",
+    "sha256": "cbe0090f62a58fe2733b96a5ffb953efc98111d7592d32573e784bc8892b4b63"
+  },
+  {
+    "doc_id": "D06-procedure",
+    "version": "1.0",
+    "effective_date": "2026-01-01",
+    "title": "Incident Response procedure",
+    "text": "# Incident Response procedure\n\nFor incident response, first submit a request through the incident portal.\n\nFor incident response, then attach the event record and obtain approval from the Incident Commander.\n\nFor incident response, finally retain the approval receipt for audit.\n",
+    "sha256": "1cb35c3e93e151a71fb28de01bb3404b4f70d94aaf3edecee6f97321fc8fcd7a"
+  },
+  {
+    "doc_id": "D07-policy",
+    "version": "1.0",
+    "effective_date": "2026-01-01",
+    "title": "Employee Onboarding policy",
+    "text": "# Employee Onboarding policy\n\nFor employee onboarding, the approver is the HR Manager.\n\nFor employee onboarding, the submission deadline is 14 calendar days after the event.\n\nFor employee onboarding, the standard limit is 48 units.\n",
+    "sha256": "65c36b3138918a5202c8d64663f5f7e612c7b8298adb78558a94e78ed4fc6105"
+  },
+  {
+    "doc_id": "D07-procedure",
+    "version": "1.0",
+    "effective_date": "2026-01-01",
+    "title": "Employee Onboarding procedure",
+    "text": "# Employee Onboarding procedure\n\nFor employee onboarding, first submit a request through the people portal.\n\nFor employee onboarding, then attach the event record and obtain approval from the HR Manager.\n\nFor employee onboarding, finally retain the approval receipt for audit.\n",
+    "sha256": "f0b1c1385c0639881385792eb2ab183b891760611de038fff3e854f39b90b025"
+  },
+  {
+    "doc_id": "D08-policy",
+    "version": "1.0",
+    "effective_date": "2026-01-01",
+    "title": "Supplier Registration policy",
+    "text": "# Supplier Registration policy\n\nFor supplier registration, the approver is the Procurement Lead.\n\nFor supplier registration, the submission deadline is 8 calendar days after the event.\n\nFor supplier registration, the standard limit is 750 units.\n",
+    "sha256": "91bc53c5fa0a5086df3ff26bacb60ff375686eb4d98a6da9a91fc4862f9cae27"
+  },
+  {
+    "doc_id": "D08-procedure",
+    "version": "1.0",
+    "effective_date": "2026-01-01",
+    "title": "Supplier Registration procedure",
+    "text": "# Supplier Registration procedure\n\nFor supplier registration, first submit a request through the supplier portal.\n\nFor supplier registration, then attach the event record and obtain approval from the Procurement Lead.\n\nFor supplier registration, finally retain the approval receipt for audit.\n",
+    "sha256": "3712372316195b8f9b1c47b5c7b1cfc0c3d4a82720fb1b6fc5e03f2392e12d5f"
+  },
+  {
+    "doc_id": "D09-policy",
+    "version": "1.0",
+    "effective_date": "2026-01-01",
+    "title": "Password Recovery policy",
+    "text": "# Password Recovery policy\n\nFor password recovery, the approver is the Service Desk Lead.\n\nFor password recovery, the submission deadline is 1 calendar days after the event.\n\nFor password recovery, the standard limit is 12 units.\n",
+    "sha256": "ec264f0a2464b17482fb7a226c056b43f6e7072f65e9db44fdcbbfa4d684c83e"
+  },
+  {
+    "doc_id": "D09-procedure",
+    "version": "1.0",
+    "effective_date": "2026-01-01",
+    "title": "Password Recovery procedure",
+    "text": "# Password Recovery procedure\n\nFor password recovery, first submit a request through the identity portal.\n\nFor password recovery, then attach the event record and obtain approval from the Service Desk Lead.\n\nFor password recovery, finally retain the approval receipt for audit.\n",
+    "sha256": "3d9237fee3a5821c01ff9663cccfadb9a7150d98cfd9c18417ab8f4ee07f8782"
+  },
+  {
+    "doc_id": "D10-policy",
+    "version": "1.0",
+    "effective_date": "2026-01-01",
+    "title": "Equipment Replacement policy",
+    "text": "# Equipment Replacement policy\n\nFor equipment replacement, the approver is the Asset Manager.\n\nFor equipment replacement, the submission deadline is 6 calendar days after the event.\n\nFor equipment replacement, the standard limit is 600 units.\n",
+    "sha256": "41d1bbbb07bca7b977cee3ba017b80ae52788576d3204fd4bbb312318ec3e516"
+  },
+  {
+    "doc_id": "D10-procedure",
+    "version": "1.0",
+    "effective_date": "2026-01-01",
+    "title": "Equipment Replacement procedure",
+    "text": "# Equipment Replacement procedure\n\nFor equipment replacement, first submit a request through the asset portal.\n\nFor equipment replacement, then attach the event record and obtain approval from the Asset Manager.\n\nFor equipment replacement, finally retain the approval receipt for audit.\n",
+    "sha256": "d550df4fa01ace83bd61f338d0c095dc4456e104b30350048bcc4f608a984e89"
+  },
+  {
+    "doc_id": "D11-policy",
+    "version": "1.0",
+    "effective_date": "2026-01-01",
+    "title": "Training Requests policy",
+    "text": "# Training Requests policy\n\nFor training requests, the approver is the Learning Manager.\n\nFor training requests, the submission deadline is 12 calendar days after the event.\n\nFor training requests, the standard limit is 300 units.\n",
+    "sha256": "439e9fd5b73c5d630849e994f464c17ee24be7d0da39684538bbd6b734e4225c"
+  },
+  {
+    "doc_id": "D11-procedure",
+    "version": "1.0",
+    "effective_date": "2026-01-01",
+    "title": "Training Requests procedure",
+    "text": "# Training Requests procedure\n\nFor training requests, first submit a request through the learning portal.\n\nFor training requests, then attach the event record and obtain approval from the Learning Manager.\n\nFor training requests, finally retain the approval receipt for audit.\n",
+    "sha256": "9fdb533231fe06028cc324710e70cd442d75ac8546eb9af24a4ae2ce5a59e64d"
+  },
+  {
+    "doc_id": "D12-policy",
+    "version": "1.0",
+    "effective_date": "2026-01-01",
+    "title": "Contract Review policy",
+    "text": "# Contract Review policy\n\nFor contract review, the approver is the Legal Counsel.\n\nFor contract review, the submission deadline is 15 calendar days after the event.\n\nFor contract review, the standard limit is 2000 units.\n",
+    "sha256": "fdb55a1450ec25fc39b0c11a752a134ac67943a192e00eced27179f9ca6cb21d"
+  },
+  {
+    "doc_id": "D12-procedure",
+    "version": "1.0",
+    "effective_date": "2026-01-01",
+    "title": "Contract Review procedure",
+    "text": "# Contract Review procedure\n\nFor contract review, first submit a request through the legal portal.\n\nFor contract review, then attach the event record and obtain approval from the Legal Counsel.\n\nFor contract review, finally retain the approval receipt for audit.\n",
+    "sha256": "fd06afd8b5ee4853ae164b4fa6574748f477aaf770567a60d4a67bf8b8331611"
+  },
+  {
+    "doc_id": "D13-policy",
+    "version": "1.0",
+    "effective_date": "2026-01-01",
+    "title": "Backup Restoration policy",
+    "text": "# Backup Restoration policy\n\nFor backup restoration, the approver is the Operations Lead.\n\nFor backup restoration, the submission deadline is 3 calendar days after the event.\n\nFor backup restoration, the standard limit is 8 units.\n",
+    "sha256": "e4c63fb75f14498e60cc73ff07639cb8f6dd8c2ffedd6256b467d67f9d7423a1"
+  },
+  {
+    "doc_id": "D13-procedure",
+    "version": "1.0",
+    "effective_date": "2026-01-01",
+    "title": "Backup Restoration procedure",
+    "text": "# Backup Restoration procedure\n\nFor backup restoration, first submit a request through the backup portal.\n\nFor backup restoration, then attach the event record and obtain approval from the Operations Lead.\n\nFor backup restoration, finally retain the approval receipt for audit.\n",
+    "sha256": "16c20472d1a52599bb21ad65c38ef06e624ed9d54b388014f3b65d9e7752ab6f"
+  },
+  {
+    "doc_id": "D14-policy",
+    "version": "1.0",
+    "effective_date": "2026-01-01",
+    "title": "Visitor Access policy",
+    "text": "# Visitor Access policy\n\nFor visitor access, the approver is the Facilities Manager.\n\nFor visitor access, the submission deadline is 2 calendar days after the event.\n\nFor visitor access, the standard limit is 16 units.\n",
+    "sha256": "9d16d93aca0cf32a0159fa57f42c937b31d4b0663e7fb0e6a68f1f4db4e590c8"
+  },
+  {
+    "doc_id": "D14-procedure",
+    "version": "1.0",
+    "effective_date": "2026-01-01",
+    "title": "Visitor Access procedure",
+    "text": "# Visitor Access procedure\n\nFor visitor access, first submit a request through the visitor portal.\n\nFor visitor access, then attach the event record and obtain approval from the Facilities Manager.\n\nFor visitor access, finally retain the approval receipt for audit.\n",
+    "sha256": "75f00dfefad2f8a9e6488f7372700018708034041363e3328d90ed292538e168"
+  },
+  {
+    "doc_id": "D15-policy",
+    "version": "1.0",
+    "effective_date": "2026-01-01",
+    "title": "Change Management policy",
+    "text": "# Change Management policy\n\nFor change management, the approver is the Change Manager.\n\nFor change management, the submission deadline is 9 calendar days after the event.\n\nFor change management, the standard limit is 36 units.\n",
+    "sha256": "1df30cc48930972769559debd7f98eb08e1f9bc23140cd003e2b93e8e33724e2"
+  },
+  {
+    "doc_id": "D15-procedure",
+    "version": "1.0",
+    "effective_date": "2026-01-01",
+    "title": "Change Management procedure",
+    "text": "# Change Management procedure\n\nFor change management, first submit a request through the change portal.\n\nFor change management, then attach the event record and obtain approval from the Change Manager.\n\nFor change management, finally retain the approval receipt for audit.\n",
+    "sha256": "3edc039ed7cc6320c19ec0e64665a3e8df318623d48da403a6b98ebd04929380"
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "seed": 42,
+  "question_limit": 60,
+  "runs": 3,
+  "retrieval": {"embedding": "tfidf-word-bigram-v1", "top_k": 4, "chunk_size": 90, "chunk_overlap": 15},
+  "generator": {"backend": "mock", "model": "context-extractive-fault-injection-v1", "temperature": 0.4},
+  "judge": {"backend": "mock", "model": "reference-claim-heuristic-v1", "temperature": 0.0},
+  "ollama_url": "http://localhost:11434",
+  "require_human_paraphrase_checks": false,
+  "test_fraction": 0.3,
+  "bootstrap_repetitions": 500,
+  "rating_source": "simulated"
+}

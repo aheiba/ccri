@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.egg-info/
+.env
+work/
+backups/
+python-runtime.txt
+gui-installation.json
+*.log
+data/outputs/*
+!data/outputs/.gitkeep

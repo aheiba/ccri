@@ -1,0 +1,17 @@
+category,method,macro_question_brier,questions
+factual,calibrated_quality_only,0.0008098374766266205,5
+factual,ccri,0.00011152953829125969,5
+factual,consistency_only,0.0375,5
+factual,quality_only,0.03715277777777778,5
+insufficient,calibrated_quality_only,0.02692313152258343,4
+insufficient,ccri,0.027743921061770347,4
+insufficient,consistency_only,0.050347222222222224,4
+insufficient,quality_only,0.027777777777777776,4
+procedural,calibrated_quality_only,0.0006257423146266477,5
+procedural,ccri,0.0015670374775477766,5
+procedural,consistency_only,0.10069444444444445,5
+procedural,quality_only,0.1607638888888889,5
+synthesis,calibrated_quality_only,0.01653293896453477,4
+synthesis,ccri,0.003151795566264944,4
+synthesis,consistency_only,0.109375,4
+synthesis,quality_only,0.21484375,4

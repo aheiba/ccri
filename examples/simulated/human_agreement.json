@@ -1,0 +1,32 @@
+{
+  "source": "simulated",
+  "annotations": 1620,
+  "rated_responses": 540,
+  "unrated_responses": 0,
+  "ties_excluded": 0,
+  "tie_response_ids": [],
+  "aggregation": "strict majority; ties excluded pending adjudication",
+  "pairwise_agreement": [
+    {
+      "rater_a": "simulated_1",
+      "rater_b": "simulated_2",
+      "n": 540,
+      "kappa": 0.7539388322520852,
+      "raw_agreement": 0.8907407407407407
+    },
+    {
+      "rater_a": "simulated_1",
+      "rater_b": "simulated_3",
+      "n": 540,
+      "kappa": 0.7486501582573077,
+      "raw_agreement": 0.8888888888888888
+    },
+    {
+      "rater_a": "simulated_2",
+      "rater_b": "simulated_3",
+      "n": 540,
+      "kappa": 0.7482421277896667,
+      "raw_agreement": 0.8870370370370371
+    }
+  ]
+}
