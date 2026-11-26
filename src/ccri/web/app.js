@@ -4,6 +4,9 @@ const $ = id => document.getElementById(id);
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let state = null, detail = null, selectedRun = null, dataset = null, reviews = null;
 let busy = false, fingerprint = '', notified = '';
+// A job that ended before this page was opened is history, not news: the server
+// keeps the last job in memory, so the first poll must not announce it.
+let bootKey = null;
 function toast(message) {
   $('toast').textContent = message;
   $('toast').classList.remove('hidden');
@@ -50,10 +53,14 @@ async function poll() {
   try {
     state = await api('/api/status');
     const job = state.job, running = job.state === 'running';
+    const jobKey = job.run + ':' + job.completed_at;
+    if (bootKey === null) {bootKey = jobKey; notified = jobKey;}
+    const endedHere = job.state !== 'idle' && jobKey !== bootKey;
     $('projectPath').textContent = 'Project folder: ' + state.root;
     document.querySelectorAll('.start-action').forEach(b => b.disabled = running);
     for (const id of ['closeApp','approveReview','rejectReview']) $(id).disabled = running;
-    if (job.state !== 'idle') {
+    $('progressBox').classList.toggle('hidden', !(running || endedHere));
+    if (running || endedHere) {
       $('progressBox').classList.remove('hidden');
       $('progressBox').classList.toggle('errorbox',job.state === 'error');
       $('jobTitle').textContent = job.state === 'complete' ? 'Experiment complete' : job.state === 'error' ? 'Experiment needs attention' : 'Experiment in progress';
