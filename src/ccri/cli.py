@@ -15,10 +15,25 @@ def main() -> None:
     parser.add_argument("--root", type=Path, default=Path.cwd(), help="Project directory containing data/ and config/")
     sub = parser.add_subparsers(dest="stage", required=True)
     sub.add_parser("prepare", help="Create synthetic dataset (already shipped)")
+    civic_cmd = sub.add_parser("corpus-civic", help="Fetch the pinned CivicActions Guidebook into a dataset directory")
+    civic_cmd.add_argument("--repo", default="https://github.com/CivicActions/guidebook")
+    civic_cmd.add_argument("--commit", required=True, help="Pinned guidebook commit")
+    civic_cmd.add_argument("--dirs", nargs="+", required=True, help="Guidebook directories to include")
+    civic_cmd.add_argument("--dataset-dir", default="data-civic")
     for stage in ("demo", "collect"):
         p = sub.add_parser(stage)
         p.add_argument("--config", type=Path, default=Path("config/demo.json"))
         p.add_argument("--output", type=Path, required=True)
+        if stage == "collect":
+            p.add_argument("--question-limit", type=int, default=None,
+                           help="Override question_limit (minimum 8) for a smoke test")
+            p.add_argument("--runs", type=int, default=None,
+                           help="Override the number of repeated runs (minimum 2)")
+            p.add_argument("--allow-unreviewed-paraphrases", action="store_true",
+                           help="Bypass the two-reviewer paraphrase gate. Recorded in the manifest; "
+                                "a run made this way cannot be reported as a result")
+            p.add_argument("--resume", action="store_true",
+                           help="Continue an interrupted collection in the same output directory")
     for stage in ("evaluate", "simulate", "analyze"):
         p = sub.add_parser(stage)
         p.add_argument("--run", type=Path, required=True)
@@ -47,12 +62,22 @@ def main() -> None:
     if args.stage == "prepare":
         build(root)
         print("Created 30 synthetic documents, 60 questions and paraphrase review template.")
+    elif args.stage == "corpus-civic":
+        from . import civic
+        import sys
+        result = civic.build_dataset(root, args.dataset_dir, args.repo, args.commit, args.dirs,
+                                     warn=lambda message: print(f"warning: {message}", file=sys.stderr))
+        print(json.dumps(result, indent=2))
     elif args.stage in ("demo", "collect"):
         if args.stage == "demo":
             from .io import read_json
             if read_json(args.config)["rating_source"] != "simulated":
                 parser.error("demo requires simulated rating_source; use collect for human studies")
-        collect(root, args.config, args.output)
+            collect(root, args.config, args.output)
+        else:
+            collect(root, args.config, args.output,
+                    question_limit=args.question_limit, runs=args.runs,
+                    allow_unreviewed=args.allow_unreviewed_paraphrases, resume=args.resume)
         if args.stage == "demo":
             evaluate(args.output)
             labels = simulate_labels(args.output)

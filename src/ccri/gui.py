@@ -222,6 +222,23 @@ class Handler(BaseHTTPRequestHandler):
     def log_message(self, *_args) -> None:
         pass
 
+    def drain_request_body(self) -> None:
+        """Consume an unread request body.
+
+        A rejected POST that never reads its body makes Windows reset the
+        connection, so the client sees a broken pipe instead of the 403 that was
+        written. Reading the bytes first keeps the error legible.
+        """
+        try:
+            length = int(self.headers.get("Content-Length", "0") or 0)
+        except ValueError:
+            length = 0
+        if length > 0:
+            try:
+                self.rfile.read(min(length, 1_000_000))
+            except OSError:
+                pass
+
     def send(self, status: int, data: bytes, mime: str = "application/json", attachment: str | None = None) -> None:
         self.send_response(status)
         self.send_header("Content-Type", mime)
@@ -281,6 +298,7 @@ class Handler(BaseHTTPRequestHandler):
         origin = self.headers.get("Origin")
         allowed = (f"http://127.0.0.1:{self.server.server_port}", f"http://localhost:{self.server.server_port}")
         if not self.valid_host() or origin not in allowed or not secrets.compare_digest(self.headers.get("X-CCRI-Token", ""), self.server.app.token):
+            self.drain_request_body()
             self.json({"error": "Invalid session. Reopen the application."}, 403); return
         try:
             length = int(self.headers.get("Content-Length", "0"))

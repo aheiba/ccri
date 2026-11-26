@@ -132,11 +132,11 @@ def validate_quality(obj: dict) -> dict:
     return {k: obj[k] for k in [*DIMENSIONS, "justification"]}
 
 
-def quality(answer: str, question: dict, passages: list[dict], config: dict, client: Ollama, seed: int) -> dict:
+def quality(answer: str, question: dict, passages: list[dict], config: dict, client, seed: int) -> dict:
     if config["backend"] == "mock":
         result = mock_quality(answer, question, passages)
         metadata = {"simulation": True}
-    elif config["backend"] == "ollama":
+    elif config["backend"] in ("ollama", "deepseek"):
         payload = {"query": question["variations"][0], "reference_claims": question["required_claims"],
                    "should_abstain": question["should_abstain"], "passages": passages, "answer": answer}
         raw, metadata = client.chat(config["model"], QUALITY_RUBRIC, json.dumps(payload),

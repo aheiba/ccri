@@ -1,0 +1,18 @@
+{
+  "seed": 42,
+  "question_limit": 60,
+  "runs": 3,
+  "dataset_dir": "data-civic",
+  "retrieval": {"embedding": "tfidf-word-bigram-v1", "top_k": 4, "chunk_size": 250, "chunk_overlap": 40},
+  "generator": {"backend": "deepseek", "model": "deepseek-flash", "base_url": "https://api.deepseek.com",
+                "api_key_env": "DEEPSEEK_API_KEY", "thinking": "disabled", "temperature": 0.7,
+                "max_tokens": 400, "timeout": 120, "retries": 4},
+  "judge": {"backend": "deepseek", "model": "deepseek-flash", "base_url": "https://api.deepseek.com",
+            "api_key_env": "DEEPSEEK_API_KEY", "thinking": "disabled", "temperature": 0.0,
+            "max_tokens": 600, "timeout": 120, "retries": 4},
+  "ollama_url": "http://localhost:11434",
+  "require_human_paraphrase_checks": true,
+  "test_fraction": 0.3,
+  "bootstrap_repetitions": 2000,
+  "rating_source": "human"
+}

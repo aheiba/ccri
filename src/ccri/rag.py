@@ -99,10 +99,10 @@ def mock_generate(query: str, passages: list[dict], seed: int) -> str:
     return ("According to the records, " if rng.random() < 0.4 else "") + " ".join(selected) + suffix
 
 
-def generate(query: str, passages: list[dict], config: dict, client: Ollama, seed: int) -> tuple[str, dict]:
+def generate(query: str, passages: list[dict], config: dict, client, seed: int) -> tuple[str, dict]:
     if config["backend"] == "mock":
         return mock_generate(query, passages, seed), {"simulation": True}
-    if config["backend"] != "ollama":
+    if config["backend"] not in ("ollama", "deepseek"):
         raise ValueError("Unknown generator backend")
     import json
     return client.chat(config["model"], GENERATOR_SYSTEM,

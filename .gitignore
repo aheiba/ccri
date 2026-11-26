@@ -9,3 +9,4 @@ gui-installation.json
 *.log
 data/outputs/*
 !data/outputs/.gitkeep
+data-civic/

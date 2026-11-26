@@ -196,3 +196,74 @@ The main limitations are 60 clustered questions, a single synthetic enterprise s
 - Ollama, [chat API](https://docs.ollama.com/api/chat), [embedding API](https://docs.ollama.com/api/embed), and [structured outputs](https://docs.ollama.com/capabilities/structured-outputs).
 
 These are implementation references; the dissertation's scholarly literature review remains a separate research artifact.
+
+## Live DeepSeek run (real corpus, human ratings)
+
+The mock demonstration above needs nothing external. The empirical run uses the
+pinned CivicActions Guidebook corpus and DeepSeek for generation and judging.
+The graphical interface is unchanged: it keeps driving the same stages, and the
+shipped `config/demo.json` plus `data/` dataset remain the offline demo. All
+live-run additions are configuration and two modules (`src/ccri/deepseek.py`,
+`src/ccri/civic.py`).
+
+1. Put the API key in the environment, never in a file: set `DEEPSEEK_API_KEY`
+   (the variable name is configurable per section as `api_key_env`).
+2. Fetch the pinned corpus (needs git and network once; regenerable any time):
+
+   ```bash
+   python scripts/run.py corpus-civic \
+     --commit b4f02535699245144704584e427086b3524f1c29 \
+     --dirs company-policies employee-benefits admin
+   ```
+
+   This writes `data-civic/documents.json` (gitignored, like the checkout under
+   `work/`). Every document carries the pinned commit as its version. A
+   configured directory that holds no markdown at that commit is reported on
+   stderr instead of silently contributing nothing. If `git` on your PATH cannot
+   be executed by the Python process (a packaged copy inside an application
+   directory, for example), set `GIT_EXECUTABLE` to a git binary you can run.
+3. Convert the authored question table into the dataset schema:
+
+   ```bash
+   python scripts/convert_civic_questions.py \
+     --csv data/external/civicactions/questions.csv --dataset-dir data-civic
+   ```
+
+   It writes `questions.json` (one object per base question, three distinct
+   wordings each), `paraphrase_review.csv` with two review slots per paraphrase,
+   `paraphrase_checks.json`, and `control_questions.json` (the eight control
+   items, kept out of the analysed set). Each question carries `question_id`,
+   `category` (factual, procedural, synthesis or insufficient), `topic`, three
+   distinct `variations`, `required_claims` (empty exactly when
+   `should_abstain` is true), `reference_answer`, `should_abstain`,
+   `evidence_doc_ids` and `paraphrase_status`.
+   `config/deepseek.json` sets `require_human_paraphrase_checks`, so collection
+   refuses to start until two different reviewers approve every paraphrase: 240
+   slots for 60 questions.
+4. Complete university ethics clearance before any human rating.
+5. Collect, evaluate, then analyse with the imported ratings:
+
+   ```bash
+   python scripts/run.py collect --config config/deepseek.json --output data/outputs/civic-run-1
+   python scripts/run.py evaluate --run data/outputs/civic-run-1
+   python scripts/run.py analyze --run data/outputs/civic-run-1 --ratings ratings.csv --output data/outputs/civic-run-1/analysis
+   ```
+
+   A technical smoke test before the full run, so the first contact with the API
+   is not a two-hour job:
+
+   ```bash
+   python scripts/run.py collect --config config/deepseek.json --output data/outputs/smoke-1 \
+     --question-limit 8 --runs 2 --allow-unreviewed-paraphrases
+   ```
+
+   The manifest then records `smoke_test`, `gate_bypassed` and a caveat: such a
+   run checks the pipeline and must not be reported as a result. If a collection
+   is interrupted, `--resume` continues it in the same directory, skipping the
+   answers already written to `responses.jsonl`, and refuses to run if the frozen
+   configuration or question set has changed.
+
+Two declared properties of this provider: DeepSeek accepts no seed, so a live
+run is reproducible in design and inputs rather than bit-for-bit (judge
+temperature 0 and frozen prompts bound the variation); and generator and judge
+default to the same model, which the dissertation must state as a limitation.

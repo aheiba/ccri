@@ -93,8 +93,9 @@ def build(root: Path) -> None:
     write_csv(folder / "paraphrase_review.csv", reviews)
 
 
-def load(root: Path, limit: int | None = None, require_review: bool = False) -> tuple[list[dict], list[dict]]:
-    docs, qs = read_json(root / "data/documents.json"), read_json(root / "data/questions.json")
+def load(root: Path, limit: int | None = None, require_review: bool = False,
+         dataset_dir: str = "data") -> tuple[list[dict], list[dict]]:
+    docs, qs = read_json(root / dataset_dir / "documents.json"), read_json(root / dataset_dir / "questions.json")
     if limit is not None:
         if not isinstance(limit, int) or not 8 <= limit <= len(qs):
             raise ValueError("question_limit must be an integer from 8 to dataset size")
@@ -109,7 +110,7 @@ def load(root: Path, limit: int | None = None, require_review: bool = False) -> 
         if bool(q["required_claims"]) == bool(q["should_abstain"]):
             raise ValueError("Abstention flag and gold claims conflict")
     if require_review:
-        with (root / "data/paraphrase_review.csv").open(encoding="utf-8-sig", newline="") as f:
+        with (root / dataset_dir / "paraphrase_review.csv").open(encoding="utf-8-sig", newline="") as f:
             rows = list(csv.DictReader(f))
         for q in qs:
             for variation in (1, 2):
