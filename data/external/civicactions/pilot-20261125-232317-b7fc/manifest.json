@@ -1,0 +1,14 @@
+{
+  "name": "pilot-20261125-232317-b7fc",
+  "kind": "pilot",
+  "simulated": false,
+  "status": "answers ready (needs human ratings)",
+  "started_at": "2026-11-25T23:23:17+03:00",
+  "generator": "deepseek-flash",
+  "judge": "deepseek-flash",
+  "thinking": "disabled",
+  "limit": 3,
+  "config": "config.pilot.yaml",
+  "estimated_calls": 54,
+  "finished_at": "2026-11-25T23:23:58+03:00"
+}
