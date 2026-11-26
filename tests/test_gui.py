@@ -1,6 +1,7 @@
 """GUI request boundaries, annotation preservation and graphical job execution."""
 import json
 import sys
+import os
 import tempfile
 import threading
 import time
@@ -108,6 +109,76 @@ class GuiTests(unittest.TestCase):
             self.assertEqual(response.read()[:2], b"PK")
         with self.assertRaises(HTTPError):
             urlopen(self.address + f"/file?run={name}&path=../../../config/demo.json")
+
+
+class LiveStudyTests(unittest.TestCase):
+    """The live CivicActions path: status, validation, and the key staying in memory."""
+
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory()
+        self.root = Path(self.temporary.name)
+        build(self.root)
+        copytree(Path(__file__).resolve().parents[1] / "config", self.root / "config")
+        self.app = Application(self.root)
+        os.environ.pop("DEEPSEEK_API_KEY", None)
+
+    def tearDown(self):
+        os.environ.pop("DEEPSEEK_API_KEY", None)
+        self.temporary.cleanup()
+
+    def fake_dataset(self, questions=60):
+        folder = self.root / "data-civic"
+        folder.mkdir(exist_ok=True)
+        (folder / "documents.json").write_text("[]", encoding="utf-8")
+        (folder / "questions.json").write_text("[]" if questions == 0 else "[{}] * 0", encoding="utf-8")
+        (folder / "paraphrase_review.csv").write_text(
+            "question_id,variation,review_slot,reviewer_id,meaning_preserved,notes\n", encoding="utf-8")
+
+    def test_status_is_empty_before_the_corpus_is_fetched(self):
+        status = self.app.live_status()
+        self.assertEqual(status["documents"], 0)
+        self.assertEqual(status["questions"], 0)
+        self.assertEqual(status["approved"], 0)
+        self.assertEqual(status["key"], "missing")
+
+    def test_a_run_needs_a_key(self):
+        with self.assertRaisesRegex(ValueError, "API key"):
+            self.app.live_config({"model": "deepseek-flash", "limit": "8"}, "run-a")
+
+    def test_a_pasted_key_stays_in_memory_only(self):
+        self.fake_dataset()
+        self.app.live_config({"model": "deepseek-flash", "limit": "8", "api_key": "sk-" + "a" * 32}, "run-b")
+        self.assertIn("DEEPSEEK_API_KEY", os.environ)
+        written = (self.root / "work/gui/run-b.json").read_text(encoding="utf-8")
+        self.assertNotIn("sk-", written)
+        self.assertEqual(self.app.live_status()["key"], "environment")
+
+    def test_a_run_needs_the_dataset(self):
+        os.environ["DEEPSEEK_API_KEY"] = "sk-" + "b" * 32
+        with self.assertRaisesRegex(ValueError, "corpus and the question set"):
+            self.app.live_config({"model": "deepseek-flash", "limit": "8"}, "run-c")
+
+    def test_limits_and_parallelism_are_validated(self):
+        os.environ["DEEPSEEK_API_KEY"] = "sk-" + "c" * 32
+        self.fake_dataset()
+        for payload, message in (({"limit": "3"}, "between 8 and 60"),
+                                 ({"runs": "5"}, "2 or 3"),
+                                 ({"concurrency": "40"}, "between 1 and 16")):
+            with self.assertRaisesRegex(ValueError, message):
+                self.app.live_config({"model": "deepseek-flash", **payload}, "run-d")
+
+    def test_the_frozen_config_records_the_overrides(self):
+        self.fake_dataset()
+        path = self.app.live_config({"model": "deepseek-flash", "limit": "8", "runs": "2",
+                                     "concurrency": "8", "api_key": "sk-" + "d" * 32}, "run-e")
+        frozen = json.loads(path.read_text(encoding="utf-8"))
+        self.assertEqual(frozen["dataset_dir"], "data-civic")
+        self.assertEqual(frozen["question_limit"], 8)
+        self.assertEqual(frozen["runs"], 2)
+        self.assertEqual(frozen["concurrency"], 8)
+        self.assertEqual(frozen["generator"]["model"], "deepseek-flash")
+        self.assertEqual(frozen["judge"]["backend"], "deepseek")
+        self.assertNotIn("api_key", frozen["generator"])
 
 
 if __name__ == "__main__":

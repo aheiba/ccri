@@ -51,29 +51,42 @@ def mock_relation(a: str, b: str, should_abstain: bool) -> str:
     return "compatible" if set(a.split()) == set(b.split()) else "material_omission"
 
 
+def judge_pair(rows: list[dict], question: dict, config: dict, client, seed: int, i: int, j: int):
+    """One pair judgement. Pure per pair, so it can run in a worker thread."""
+    a, b = rows[i], rows[j]
+    if config["backend"] == "mock":
+        relation = mock_relation(a["answer"], b["answer"], question["should_abstain"])
+        rationale, metadata = "OFFLINE canonical-field relation heuristic.", {"simulation": True}
+    else:
+        payload = {"query": question["variations"][0], "answer_a": a["answer"], "answer_b": b["answer"],
+                   "evidence": [a["retrieved_passages"], b["retrieved_passages"]]}
+        raw, metadata = client.chat(config["model"], PAIR_RUBRIC, json.dumps(payload),
+                                    config["temperature"], seed + i * len(rows) + j, json_output=True)
+        result = json.loads(raw)
+        relation, rationale = result.get("relation"), result.get("justification")
+    if relation not in RELATIONS or not isinstance(rationale, str):
+        raise ValueError("Invalid structured consistency judgement")
+    return relation, rationale, metadata
+
+
 def evaluate_group(rows: list[dict], question: dict, config: dict, client: Ollama,
-                   seed: int) -> tuple[list[dict], list[dict]]:
-    """Return response-level batch features and auditable unordered pair records."""
+                   seed: int, pool=None) -> tuple[list[dict], list[dict]]:
+    """Return response-level batch features and auditable unordered pair records.
+
+    ``pool`` (a ThreadPoolExecutor) judges the pairs concurrently; ``map`` keeps
+    the records in combination order whatever order the replies arrive in.
+    """
     if len(rows) < 2:
         raise ValueError("Consistency requires at least two responses per question")
     vectorizer = TfidfVectorizer(ngram_range=(1, 2))
     vectors = vectorizer.fit_transform([r["answer"] or "empty" for r in rows])
     cosine = (vectors @ vectors.T).toarray()
+    combos = list(itertools.combinations(range(len(rows)), 2))
+    judge = lambda pair: judge_pair(rows, question, config, client, seed, *pair)  # noqa: E731
+    verdicts = list(pool.map(judge, combos)) if pool is not None else [judge(pair) for pair in combos]
     pairs, per_response = [], {r["response_id"]: [] for r in rows}
-    for i, j in itertools.combinations(range(len(rows)), 2):
+    for (i, j), (relation, rationale, metadata) in zip(combos, verdicts):
         a, b = rows[i], rows[j]
-        if config["backend"] == "mock":
-            relation = mock_relation(a["answer"], b["answer"], question["should_abstain"])
-            rationale, metadata = "OFFLINE canonical-field relation heuristic.", {"simulation": True}
-        else:
-            payload = {"query": question["variations"][0], "answer_a": a["answer"], "answer_b": b["answer"],
-                       "evidence": [a["retrieved_passages"], b["retrieved_passages"]]}
-            raw, metadata = client.chat(config["model"], PAIR_RUBRIC, json.dumps(payload),
-                                        config["temperature"], seed + i * len(rows) + j, json_output=True)
-            result = json.loads(raw)
-            relation, rationale = result.get("relation"), result.get("justification")
-        if relation not in RELATIONS or not isinstance(rationale, str):
-            raise ValueError("Invalid structured consistency judgement")
         pair = {"question_id": question["question_id"], "response_a": a["response_id"],
                 "response_b": b["response_id"], "comparison": "within_variation" if a["variation"] == b["variation"] else "across_paraphrases",
                 "relation": relation, "cosine": float(cosine[i, j]), "justification": rationale,

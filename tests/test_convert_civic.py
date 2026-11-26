@@ -13,9 +13,9 @@ import tempfile
 import unittest
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-import convert_civic_questions as convert  # noqa: E402
+from ccri import convert  # noqa: E402
 
 HEADER = ["base_id", "variant", "type", "question", "gold_answer", "gold_source", "is_control"]
 EXPENSES = "company-policies/expenses.md"

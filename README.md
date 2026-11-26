@@ -263,6 +263,26 @@ live-run additions are configuration and two modules (`src/ccri/deepseek.py`,
    answers already written to `responses.jsonl`, and refuses to run if the frozen
    configuration or question set has changed.
 
+### From the app (no terminal)
+
+Open the app, choose **Human research**, and use the first card, *Live study · CivicActions corpus +
+DeepSeek*. It runs the same stages as the commands above:
+
+1. **Fetch corpus** writes `data-civic/documents.json` (39 documents at the pinned commit).
+2. **Build the 60 questions** converts the authored table into the dataset schema.
+3. **Run the study** freezes a configuration and runs collection, scoring and the pairwise
+   comparisons; the run appears under *Experiments & results* with its rating sheet ready.
+
+The card shows what is missing before anything starts: documents, questions, paraphrase approvals and
+whether an API key is available. The key is read from `DEEPSEEK_API_KEY`, or pasted into the field,
+where it is held in memory for that session only and never written to a configuration or a manifest.
+
+Nothing runs on this machine: every answer and every judgement is a provider call. Calls run in
+parallel (`Parallel calls`, default 6), which is what makes the full study practical — 216 provider
+calls for the 8-question smoke run complete in well under a minute instead of four. A subset run or a
+run that bypasses the paraphrase gate is stamped `smoke_test` / `gate_bypassed` in its manifest and
+must not be reported as a result.
+
 Two declared properties of this provider: DeepSeek accepts no seed, so a live
 run is reproducible in design and inputs rather than bit-for-bit (judge
 temperature 0 and frozen prompts bound the variation); and generator and judge

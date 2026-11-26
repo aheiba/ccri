@@ -23,7 +23,7 @@ function page(name) {
   document.querySelectorAll('nav button').forEach(b => b.classList.toggle('active', b.dataset.page === name));
   window.scrollTo({top:0,behavior:'smooth'});
   if (name === 'data') guard(loadDataset);
-  if (name === 'research') guard(loadReviews);
+  if (name === 'research') {guard(loadReviews);guard(loadLive);}
 }
 document.querySelectorAll('nav button').forEach(b => b.onclick = () => page(b.dataset.page));
 const fileUrl = (run, path) => '/file?run=' + encodeURIComponent(run) + '&path=' + encodeURIComponent(path);
@@ -134,7 +134,7 @@ function renderQuestions() {
 $('docSelect').onchange=renderDoc;$('questionSearch').oninput=renderQuestions;
 async function loadReviews() {
   const selected=$('candidateSelect').value;
-  reviews=await api('/api/reviews');
+  reviews=await api('/api/reviews?dataset='+encodeURIComponent($('reviewDataset').value));
   $('reviewProgress').textContent=reviews.approved+' of '+reviews.total+' paraphrases have two distinct approvals.';
   $('candidateSelect').innerHTML=reviews.candidates.map((c,i)=>'<option value="'+i+'">'+esc(c.question_id)+' · paraphrase '+c.variation+'</option>').join('');
   if(selected)$('candidateSelect').value=selected;
@@ -142,8 +142,9 @@ async function loadReviews() {
 }
 function renderCandidate(){const c=reviews?.candidates[Number($('candidateSelect').value)];if(!c)return;$('baseQuestion').textContent=c.base;$('paraQuestion').textContent=c.paraphrase;$('reviewNotes').value='';}
 $('candidateSelect').onchange=renderCandidate;
+$('reviewDataset').onchange=()=>guard(loadReviews);
 $('nextReview').onclick=()=>{if(!reviews)return;$('candidateSelect').value=(Number($('candidateSelect').value)+1)%reviews.candidates.length;renderCandidate();};
-async function saveReview(decision){const c=reviews.candidates[Number($('candidateSelect').value)];await api('/api/review',{question_id:c.question_id,variation:c.variation,reviewer_id:$('reviewerId').value,decision,notes:$('reviewNotes').value});await loadReviews();toast('Your review was saved.');}
+async function saveReview(decision){const c=reviews.candidates[Number($('candidateSelect').value)];await api('/api/review',{dataset:$('reviewDataset').value,question_id:c.question_id,variation:c.variation,reviewer_id:$('reviewerId').value,decision,notes:$('reviewNotes').value});await loadReviews();toast('Your review was saved.');}
 $('approveReview').onclick=()=>guard(()=>saveReview('1'));$('rejectReview').onclick=()=>guard(()=>saveReview('0'));
 $('collectReal').onclick=()=>guard(()=>start('collect',{generator:$('generatorModel').value,judge:$('judgeModel').value,embedding:$('embeddingModel').value,ollama_url:$('ollamaUrl').value}));
 function researchRun(){const name=$('researchRun').value;if(!name)throw new Error('Collect a research experiment first, or use Start here for a demo.');return name;}
@@ -151,5 +152,25 @@ $('researchRun').onchange=formLinks;
 for(const id of ['formDownload','packetDownload'])$(id).onclick=e=>{if(!$('researchRun').value){e.preventDefault();toast('Collect a research experiment first.');}};
 $('evaluateReal').onclick=()=>guard(()=>start('evaluate',{run:researchRun()}));
 $('analyzeReal').onclick=()=>guard(async()=>{const run=researchRun(),file=$('ratingsFile').files[0];if(!file)throw new Error('Choose the completed ratings CSV first.');if(file.size>10*1024*1024)throw new Error('Ratings CSV must be below 10 MB.');await start('analyze',{run,csv:await file.text()});});
+let live = null;
+async function loadLive() {
+  live = await api('/api/live');
+  const parts = [];
+  parts.push(live.documents ? live.documents + ' documents' : 'corpus not fetched yet');
+  parts.push(live.questions ? live.questions + ' questions' : 'question set not built yet');
+  if (live.review_total) parts.push(live.approved + ' of ' + live.review_total + ' paraphrases approved');
+  parts.push('API key: ' + live.key);
+  $('liveStatus').textContent = parts.join('  ·  ');
+}
+$('liveCorpus').onclick = () => guard(async () => {await start('live-corpus'); await loadLive();});
+$('liveQuestions').onclick = () => guard(async () => {await start('live-questions'); await loadLive();});
+$('liveRun').onclick = () => guard(async () => {
+  const payload = {model:$('liveModel').value.trim(), limit:$('liveLimit').value, runs:$('liveRuns').value,
+                   concurrency:$('liveConcurrency').value, api_key:$('liveKey').value,
+                   bypass:$('liveBypass').checked};
+  await start('live-run', payload);
+  $('liveKey').value = '';
+  await loadLive();
+});
 $('closeApp').onclick=()=>guard(async()=>{await api('/api/shutdown',{});clearInterval(window.pollTimer);document.querySelector('main').innerHTML='<div class="card" style="margin-top:60px"><h1>Workspace closed.</h1><p>Your experiments are saved. Close this tab and reopen the launcher whenever you need it.</p></div>';});
 poll();window.pollTimer=setInterval(poll,1200);

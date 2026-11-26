@@ -34,9 +34,14 @@ def main() -> None:
                                 "a run made this way cannot be reported as a result")
             p.add_argument("--resume", action="store_true",
                            help="Continue an interrupted collection in the same output directory")
+            p.add_argument("--concurrency", type=int, default=None,
+                           help="Parallel provider calls (default: concurrency in the config, else 1)")
     for stage in ("evaluate", "simulate", "analyze"):
         p = sub.add_parser(stage)
         p.add_argument("--run", type=Path, required=True)
+        if stage == "evaluate":
+            p.add_argument("--concurrency", type=int, default=None,
+                           help="Parallel judge calls (default: concurrency in the frozen config, else 1)")
         if stage == "analyze":
             p.add_argument("--ratings", type=Path, required=True)
             p.add_argument("--output", type=Path, required=True)
@@ -77,7 +82,8 @@ def main() -> None:
         else:
             collect(root, args.config, args.output,
                     question_limit=args.question_limit, runs=args.runs,
-                    allow_unreviewed=args.allow_unreviewed_paraphrases, resume=args.resume)
+                    allow_unreviewed=args.allow_unreviewed_paraphrases, resume=args.resume,
+                    concurrency=args.concurrency)
         if args.stage == "demo":
             evaluate(args.output)
             labels = simulate_labels(args.output)
@@ -86,7 +92,7 @@ def main() -> None:
         else:
             print("Collection complete. Forms exported; run evaluate next.")
     elif args.stage == "evaluate":
-        evaluate(args.run)
+        evaluate(args.run, concurrency=args.concurrency)
         print("Quality and pairwise consistency evaluation complete.")
     elif args.stage == "simulate":
         print(simulate_labels(args.run))

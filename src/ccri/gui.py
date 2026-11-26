@@ -39,6 +39,7 @@ class Application:
         self.work.mkdir(parents=True, exist_ok=True)
         self.lock = threading.RLock()
         self.token = secrets.token_urlsafe(32)
+        self._live_key = False
         self.job: dict = {"state": "idle", "message": "Ready. Start with the small demo.", "percent": 0}
 
     def run_path(self, name: str) -> Path:
@@ -76,6 +77,8 @@ class Application:
     def start(self, action: str, payload: dict) -> str:
         """Validate and enqueue a task without blocking HTTP/UI polling."""
         from .dataset import load
+        if action.startswith("live-"):
+            return self.start_live(action, payload)
         if action not in ("small", "full", "collect", "evaluate", "analyze"):
             raise ValueError("Unknown action")
         with self.lock:
@@ -152,10 +155,156 @@ class Application:
             self.update(str(exc), self.job.get("percent", 0), state="error", error=str(exc),
                         detail="The completed records were kept. Correct the issue and try a new experiment. Error details: " + str(log))
 
-    def review_progress(self) -> dict:
-        with (self.root / "data/paraphrase_review.csv").open(encoding="utf-8-sig", newline="") as stream:
+    # ------------------------------------------------------------- live study
+    # The CivicActions + DeepSeek path. Nothing here runs a model on this
+    # machine: answers and judgements are provider calls, run concurrently.
+    LIVE_DIR = "data-civic"
+    LIVE_CSV = "data/external/civicactions/questions.csv"
+    LIVE_COMMIT = "b4f02535699245144704584e427086b3524f1c29"
+    LIVE_DIRS = ("company-policies", "employee-benefits", "admin")
+
+    def live_status(self) -> dict:
+        """What the live study has in place: corpus, question set, gate, key."""
+        folder = self.root / self.LIVE_DIR
+        documents = questions = 0
+        approved = total = 0
+        commit = None
+        try:
+            documents_list = read_json(folder / "documents.json")
+            documents = len(documents_list)
+            commit = documents_list[0].get("version") if documents_list else None
+        except (OSError, ValueError, KeyError):
+            pass
+        try:
+            question_list = read_json(folder / "questions.json")
+            questions = len(question_list)
+            with (folder / "paraphrase_review.csv").open(encoding="utf-8-sig", newline="") as stream:
+                reviews = list(csv.DictReader(stream))
+            total = questions * 2
+            for q in question_list:
+                for variation in (1, 2):
+                    people = {r["reviewer_id"].strip() for r in reviews
+                              if r["question_id"] == q["question_id"] and r["variation"] == str(variation)
+                              and r["meaning_preserved"] == "1" and r["reviewer_id"].strip()}
+                    approved += len(people) >= 2
+        except (OSError, ValueError, KeyError):
+            pass
+        model, concurrency = "deepseek-flash", 6
+        try:
+            config = read_json(self.root / "config/deepseek.json")
+            model = config["generator"]["model"]
+            concurrency = int(config.get("concurrency", 6))
+        except (OSError, ValueError, KeyError):
+            pass
+        key = ("environment" if os.environ.get("DEEPSEEK_API_KEY")
+               else "entered" if self._live_key else "missing")
+        return {"dataset": self.LIVE_DIR, "documents": documents, "questions": questions,
+                "approved": approved, "review_total": total, "commit": commit,
+                "model": model, "concurrency": concurrency, "key": key,
+                "csv": (self.root / self.LIVE_CSV).is_file()}
+
+    def start_live(self, action: str, payload: dict) -> str:
+        if action not in ("live-corpus", "live-questions", "live-run"):
+            raise ValueError("Unknown action")
+        with self.lock:
+            if self.job["state"] == "running":
+                raise ValueError("An experiment is already running. Wait for it to finish.")
+            name = ""
+            if action == "live-run":
+                name = "civic-" + datetime.now().strftime("%Y%m%d-%H%M%S") + "-" + secrets.token_hex(2)
+                self.live_config(payload, name)
+            self.job = {"state": "running", "action": action, "run": name, "percent": 0,
+                        "message": "Preparing…", "started_at": now(), "error": None}
+            threading.Thread(target=self._live_worker, args=(action, payload, name), daemon=True).start()
+            return name
+
+    def live_config(self, payload: dict, name: str) -> Path:
+        """Freeze a live-run configuration from config/deepseek.json plus overrides."""
+        config = read_json(self.root / "config/deepseek.json")
+        model = str(payload.get("model") or config["generator"]["model"]).strip()
+        if not re.fullmatch(r"[A-Za-z0-9._:-]{3,60}", model):
+            raise ValueError("Enter a DeepSeek model name, for example deepseek-flash")
+        limit = int(payload.get("limit") or 8)
+        if not 8 <= limit <= 60:
+            raise ValueError("Question count must be between 8 and 60")
+        runs = int(payload.get("runs") or 2)
+        if runs not in (2, 3):
+            raise ValueError("Use 2 or 3 repeated runs per wording")
+        concurrency = int(payload.get("concurrency") or config.get("concurrency", 6))
+        if not 1 <= concurrency <= 16:
+            raise ValueError("Parallel calls must be between 1 and 16")
+        config.update(dataset_dir=self.LIVE_DIR, question_limit=limit, runs=runs, concurrency=concurrency)
+        for section in ("generator", "judge"):
+            config[section]["model"] = model
+        key = str(payload.get("api_key") or "").strip()
+        if key:
+            if not 20 <= len(key) <= 200:
+                raise ValueError("That does not look like an API key")
+            os.environ["DEEPSEEK_API_KEY"] = key       # memory only: never written to disk
+            self._live_key = True
+        if not os.environ.get("DEEPSEEK_API_KEY"):
+            raise ValueError("Paste the DeepSeek API key, or start the app with DEEPSEEK_API_KEY set")
+        if not (self.root / self.LIVE_DIR / "documents.json").is_file() or not (self.root / self.LIVE_DIR / "questions.json").is_file():
+            raise ValueError("Build the corpus and the question set first (buttons 1 and 2)")
+        config_path = self.work / f"{name}.json"
+        write_json(config_path, config)
+        return config_path
+
+    def _live_worker(self, action: str, payload: dict, name: str) -> None:
+        try:
+            if action == "live-corpus":
+                from . import civic
+                self.update("Fetching the pinned CivicActions corpus…", 10)
+                summary = civic.build_dataset(self.root, self.LIVE_DIR, civic.DEFAULT_REPO, self.LIVE_COMMIT,
+                                              list(self.LIVE_DIRS),
+                                              warn=lambda message: print("warning:", message, file=sys.stderr))
+                self.update(f"Corpus ready: {summary['documents']} documents at {self.LIVE_COMMIT[:7]}.", 100,
+                            state="complete", completed_at=now())
+            elif action == "live-questions":
+                from .convert import convert
+                self.update("Converting the question table…", 40)
+                summary = convert(self.root / self.LIVE_CSV, self.root / self.LIVE_DIR, force=True)
+                self.update(f"{summary['questions']} questions ready. {summary['review_slots_to_fill']} review slots to fill.",
+                            100, state="complete", completed_at=now())
+            else:
+                from .experiment import collect, evaluate
+                config = read_json(self.work / f"{name}.json")
+                concurrency = int(config.get("concurrency", 6))
+                bypass = bool(payload.get("bypass"))
+                allow_unreviewed = bypass
+                self.update("Generating answers…", 2)
+                collect(self.root, self.work / f"{name}.json", self.run_path(name),
+                        progress=lambda message, current, total: self.update(
+                            f"{message}: {current} / {total}", 2 + int(current / max(total, 1) * 58)),
+                        allow_unreviewed=allow_unreviewed, concurrency=concurrency)
+                self.update("Scoring answers and comparing wordings…", 62)
+                evaluate(self.run_path(name),
+                         progress=lambda message, current, total: self.update(
+                             f"{message}: {current} / {total}", 62 + int(current / max(total, 1) * 36)),
+                         concurrency=concurrency)
+                self.update("Answers and scores are ready. Export the rating sheet in step 3.", 100,
+                            state="complete", completed_at=now())
+        except Exception as exc:
+            log = self.work / ("error-" + datetime.now().strftime("%Y%m%d-%H%M%S") + ".txt")
+            log.write_text(traceback.format_exc(), encoding="utf-8")
+            self.update(str(exc), self.job.get("percent", 0), state="error", error=str(exc),
+                        detail="Error details: " + str(log))
+
+    def review_dataset(self, name: str | None) -> Path:
+        """The dataset whose paraphrases are being reviewed: the demo or the live corpus."""
+        name = str(name or "data")
+        if name not in ("data", self.LIVE_DIR):
+            raise ValueError("Unknown dataset")
+        folder = self.root / name
+        if not (folder / "questions.json").is_file():
+            raise ValueError(f"{name} has no question set yet")
+        return folder
+
+    def review_progress(self, dataset: str = "data") -> dict:
+        folder = self.review_dataset(dataset)
+        with (folder / "paraphrase_review.csv").open(encoding="utf-8-sig", newline="") as stream:
             reviews = list(csv.DictReader(stream))
-        questions = read_json(self.root / "data/questions.json")
+        questions = read_json(folder / "questions.json")
         candidates = []
         for q in questions:
             for variation in (1, 2):
@@ -163,7 +312,8 @@ class Application:
                 people = {r["reviewer_id"].strip() for r in matching if r["meaning_preserved"] == "1" and r["reviewer_id"].strip()}
                 candidates.append({"question_id": q["question_id"], "variation": variation, "base": q["variations"][0],
                                    "paraphrase": q["variations"][variation], "approved": len(people) >= 2, "reviews": matching})
-        return {"candidates": candidates, "approved": sum(c["approved"] for c in candidates), "total": len(candidates)}
+        return {"candidates": candidates, "approved": sum(c["approved"] for c in candidates),
+                "total": len(candidates), "dataset": str(dataset)}
 
     def save_review(self, payload: dict) -> None:
         with self.lock:
@@ -176,7 +326,7 @@ class Application:
             decision = str(payload.get("decision"))
             if decision not in ("0", "1"):
                 raise ValueError("Choose approve or reject")
-            path = self.root / "data/paraphrase_review.csv"
+            path = self.review_dataset(payload.get("dataset")) / "paraphrase_review.csv"
             with path.open(encoding="utf-8-sig", newline="") as stream:
                 reader = csv.DictReader(stream)
                 fields, rows = reader.fieldnames, list(reader)
@@ -275,8 +425,11 @@ class Handler(BaseHTTPRequestHandler):
             elif parsed.path == "/api/dataset":
                 self.json({"documents": read_json(app.root / "data/documents.json"),
                            "questions": read_json(app.root / "data/questions.json")})
+            elif parsed.path == "/api/live":
+                self.json(app.live_status())
             elif parsed.path == "/api/reviews":
-                self.json(app.review_progress())
+                query = parse_qs(parsed.query)
+                self.json(app.review_progress((query.get("dataset") or ["data"])[0]))
             elif parsed.path == "/api/run":
                 self.json(app.details(args.get("name", [""])[0]))
             elif parsed.path == "/file":

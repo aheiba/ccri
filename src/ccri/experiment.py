@@ -7,6 +7,7 @@ import os
 import platform
 import shutil
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Callable
 
@@ -44,7 +45,8 @@ def validate_config(config: dict) -> None:
 def collect(root: Path, config_path: Path, output: Path,
             progress: Callable[[str, int, int], None] | None = None, *,
             question_limit: int | None = None, runs: int | None = None,
-            allow_unreviewed: bool = False, resume: bool = False) -> None:
+            allow_unreviewed: bool = False, resume: bool = False,
+            concurrency: int = 1) -> None:
     """Freeze config, corpus, questions, prompts, code hashes and question split.
 
     ``question_limit`` and ``runs`` override the frozen configuration for a
@@ -64,10 +66,16 @@ def collect(root: Path, config_path: Path, output: Path,
     validate_config(config)
     if allow_unreviewed:
         config["require_human_paraphrase_checks"] = False
-    smoke = bool(runs is not None or (question_limit is not None
-                                      and question_limit != configured_limit))
     dataset_dir = config.get("dataset_dir", "data")
     docs, questions = load(root, config["question_limit"], config["require_human_paraphrase_checks"], dataset_dir)
+    # A run is a smoke test when it covers part of the question set or waives the
+    # paraphrase gate: either way it cannot be reported as a result.
+    try:
+        total_questions = len(read_json(root / dataset_dir / "questions.json"))
+    except (OSError, ValueError):
+        total_questions = len(questions)
+    smoke = bool(runs is not None or (question_limit is not None and question_limit != configured_limit)
+                 or allow_unreviewed or len(questions) < total_questions)
     split = split_questions(questions, config["seed"], config["test_fraction"])
 
     if output.exists():
@@ -108,7 +116,8 @@ def collect(root: Path, config_path: Path, output: Path,
                     "paraphrase_human_gate": config["require_human_paraphrase_checks"],
                     "gate_bypassed": bool(allow_unreviewed),
                     "smoke_test": smoke,
-                    "question_limit": config["question_limit"], "runs": config["runs"]}
+                    "question_limit": config["question_limit"], "runs": config["runs"],
+                    "concurrency": max(1, int(concurrency or 1))}
         if allow_unreviewed:
             manifest["caveat"] = ("Paraphrase review was bypassed: this run verifies the pipeline and "
                                   "must not be reported as a result")
@@ -128,31 +137,36 @@ def collect(root: Path, config_path: Path, output: Path,
         write_json(output / "chunks.json", retriever.chunks)
     done = {row["response_id"] for row in rows}
     total = sum(len(q["variations"]) for q in questions) * config["runs"]
-    skipped = 0
+    tasks = []
+    for q in questions:
+        for variation, query in enumerate(q["variations"]):
+            passages = retriever.retrieve(query)
+            for run in range(config["runs"]):
+                if f"{q['question_id']}-v{variation}-r{run}" not in done:
+                    tasks.append((q, variation, query, run, passages))
+    skipped = total - len(tasks)
+
+    def generate_one(task):
+        q, variation, query, run, passages = task
+        seed = seed_for(config["seed"], q["question_id"], variation, run)
+        answer, metadata = generate(query, passages, config["generator"], client, seed)
+        return {"response_id": f"{q['question_id']}-v{variation}-r{run}", "question_id": q["question_id"],
+                "category": q["category"], "variation": variation, "run": run, "query": query,
+                "answer": answer, "retrieved_passages": passages, "timestamp": now(), "seed": seed,
+                "generation_settings": config["generator"], "retrieval_settings": config["retrieval"],
+                "provider_metadata": metadata}
+
+    workers = max(1, min(int(concurrency or 1), 32))
     mode = "a" if (output / "responses.jsonl").exists() else "w"
-    # Incremental append preserves completed calls if a provider request fails.
-    with (output / "responses.jsonl").open(mode, encoding="utf-8") as stream:
-        for q in questions:
-            for variation, query in enumerate(q["variations"]):
-                passages: list[dict] | None = None
-                for run in range(config["runs"]):
-                    response_id = f"{q['question_id']}-v{variation}-r{run}"
-                    if response_id in done:
-                        skipped += 1
-                        continue
-                    if passages is None:
-                        passages = retriever.retrieve(query)
-                    seed = seed_for(config["seed"], q["question_id"], variation, run)
-                    answer, metadata = generate(query, passages, config["generator"], client, seed)
-                    row = {"response_id": response_id, "question_id": q["question_id"],
-                           "category": q["category"], "variation": variation, "run": run, "query": query,
-                           "answer": answer, "retrieved_passages": passages, "timestamp": now(), "seed": seed,
-                           "generation_settings": config["generator"], "retrieval_settings": config["retrieval"],
-                           "provider_metadata": metadata}
-                    stream.write(json.dumps(row, ensure_ascii=False) + "\n"); stream.flush()
-                    rows.append(row)
-                    if progress:
-                        progress("Generating answers", len(rows), total)
+    # Incremental append preserves completed calls if a provider request fails;
+    # map() keeps the answers in question order whatever order they arrive in.
+    with (output / "responses.jsonl").open(mode, encoding="utf-8") as stream, \
+            ThreadPoolExecutor(max_workers=workers) as pool:
+        for row in pool.map(generate_one, tasks):
+            stream.write(json.dumps(row, ensure_ascii=False) + "\n"); stream.flush()
+            rows.append(row)
+            if progress:
+                progress("Generating answers", len(rows), total)
     export_forms(output, rows, {q["question_id"]: q for q in questions}, config["seed"])
     manifest.update(status="collected", completed_at=now(), responses=len(rows),
                     responses_hash=digest(rows))
@@ -161,7 +175,8 @@ def collect(root: Path, config_path: Path, output: Path,
     write_json(output / "manifest.json", manifest)
 
 
-def evaluate(folder: Path, progress: Callable[[str, int, int], None] | None = None) -> None:
+def evaluate(folder: Path, progress: Callable[[str, int, int], None] | None = None,
+             concurrency: int = 1) -> None:
     config = read_json(folder / "config.json")
     manifest = read_json(folder / "manifest.json")
     if digest(config) != manifest["config_hash"] or digest(read_json(folder / "questions.json")) != manifest["questions_hash"]:
@@ -176,20 +191,25 @@ def evaluate(folder: Path, progress: Callable[[str, int, int], None] | None = No
         raise ValueError("Responses were modified after collection")
     client = client_for(config["judge"], config["ollama_url"])
     scored, features, all_pairs = [], [], []
-    for qid, q in questions.items():
-        if progress:
-            progress(f"Scoring quality and consistency: {qid}", len(features), len(responses))
-        group = [r for r in responses if r["question_id"] == qid]
-        consistency, pairs = evaluate_group(group, q, config["judge"], client, seed_for(config["seed"], qid, "pairs"))
-        all_pairs.extend(pairs)
-        for row, con in zip(group, consistency):
-            judgement = quality(row["answer"], q, row["retrieved_passages"], config["judge"], client,
-                                seed_for(config["seed"], row["response_id"], "quality"))
-            scored.append({"response_id": row["response_id"], **judgement})
-            features.append({**con, "category": q["category"],
-                             **{k: judgement[k] for k in ("correctness", "groundedness", "completeness", "relevance")}})
-        if progress:
-            progress("Scoring quality and consistency", len(features), len(responses))
+    workers = max(1, min(int(concurrency or 1), 32))
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        for qid, q in questions.items():
+            if progress:
+                progress(f"Scoring quality and consistency: {qid}", len(features), len(responses))
+            group = [r for r in responses if r["question_id"] == qid]
+            consistency, pairs = evaluate_group(group, q, config["judge"], client,
+                                                seed_for(config["seed"], qid, "pairs"), pool=pool)
+            all_pairs.extend(pairs)
+            judgements = list(pool.map(
+                lambda row: quality(row["answer"], q, row["retrieved_passages"], config["judge"], client,
+                                    seed_for(config["seed"], row["response_id"], "quality")),
+                group))
+            for row, con, judgement in zip(group, consistency, judgements):
+                scored.append({"response_id": row["response_id"], **judgement})
+                features.append({**con, "category": q["category"],
+                                 **{k: judgement[k] for k in ("correctness", "groundedness", "completeness", "relevance")}})
+            if progress:
+                progress("Scoring quality and consistency", len(features), len(responses))
     write_jsonl(folder / "judge_scores.jsonl", scored)
     write_jsonl(folder / "consistency_pairs.jsonl", all_pairs)
     pd.DataFrame(features).to_csv(folder / "features.csv", index=False)
