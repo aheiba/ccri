@@ -98,6 +98,29 @@ class ConversionTests(unittest.TestCase):
         questions, _, _ = convert.build(self.write(rows))
         self.assertEqual(len(set(questions[0]["variations"])), 2)  # the pipeline rejects this at load
 
+    def test_rebuilding_keeps_reviewer_decisions(self):
+        csv_path = self.write(self.answerable())
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            first = convert.convert(csv_path, folder)
+            review = folder / "paraphrase_review.csv"
+            with review.open(encoding="utf-8", newline="") as handle:
+                rows = list(csv.DictReader(handle))
+            rows[0].update(reviewer_id="reviewer-A", meaning_preserved="1")
+            rows[1].update(reviewer_id="reviewer-B", meaning_preserved="1")
+            with review.open("w", newline="", encoding="utf-8") as handle:
+                writer = csv.DictWriter(handle, fieldnames=convert.REVIEW_COLUMNS)
+                writer.writeheader()
+                writer.writerows(rows)
+            second = convert.convert(csv_path, folder, force=True)
+            with review.open(encoding="utf-8", newline="") as handle:
+                after = list(csv.DictReader(handle))
+        self.assertEqual(first["review_slots_to_fill"], 4)
+        self.assertEqual(second["reviewer_decisions_preserved"], 2)
+        self.assertEqual([r["reviewer_id"] for r in after[:2]], ["reviewer-A", "reviewer-B"])
+        self.assertTrue(all(r["meaning_preserved"] == "1" for r in after[:2]))
+        self.assertEqual(after[2]["reviewer_id"], "")
+
     def test_the_review_sheet_has_two_slots_per_paraphrase(self):
         questions, _, _ = convert.build(self.write(self.answerable()))
         with tempfile.TemporaryDirectory() as tmp:

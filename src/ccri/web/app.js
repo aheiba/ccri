@@ -150,8 +150,10 @@ async function loadReviews() {
 function renderCandidate(){const c=reviews?.candidates[Number($('candidateSelect').value)];if(!c)return;$('baseQuestion').textContent=c.base;$('paraQuestion').textContent=c.paraphrase;$('reviewNotes').value='';}
 $('candidateSelect').onchange=renderCandidate;
 $('reviewDataset').onchange=()=>guard(loadReviews);
+document.addEventListener('keydown',event=>{if(document.getElementById('research').hidden)return;if(event.target.closest('input,textarea,select'))return;if(!reviews||!$('reviewerId').value.trim())return;if(event.key==='a'||event.key==='A'){event.preventDefault();guard(()=>saveReview('1'));}if(event.key==='r'||event.key==='R'){event.preventDefault();guard(()=>saveReview('0'));}});
 $('nextReview').onclick=()=>{if(!reviews)return;$('candidateSelect').value=(Number($('candidateSelect').value)+1)%reviews.candidates.length;renderCandidate();};
-async function saveReview(decision){const c=reviews.candidates[Number($('candidateSelect').value)];await api('/api/review',{dataset:$('reviewDataset').value,question_id:c.question_id,variation:c.variation,reviewer_id:$('reviewerId').value,decision,notes:$('reviewNotes').value});await loadReviews();toast('Your review was saved.');}
+function nextPending(from){const list=reviews?.candidates||[];for(let step=1;step<=list.length;step++){const i=(from+step)%list.length;if(!list[i].approved)return i;}return from;}
+async function saveReview(decision){const index=Number($('candidateSelect').value);const c=reviews.candidates[index];await api('/api/review',{dataset:$('reviewDataset').value,question_id:c.question_id,variation:c.variation,reviewer_id:$('reviewerId').value,decision,notes:$('reviewNotes').value});await loadReviews();$('candidateSelect').value=String(nextPending(index));renderCandidate();toast('Saved. '+reviews.approved+' of '+reviews.total+' paraphrases now have two approvals.');}
 $('approveReview').onclick=()=>guard(()=>saveReview('1'));$('rejectReview').onclick=()=>guard(()=>saveReview('0'));
 $('collectReal').onclick=()=>guard(()=>start('collect',{generator:$('generatorModel').value,judge:$('judgeModel').value,embedding:$('embeddingModel').value,ollama_url:$('ollamaUrl').value}));
 function researchRun(){const name=$('researchRun').value;if(!name)throw new Error('Collect a research experiment first, or use Start here for a demo.');return name;}

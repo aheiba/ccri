@@ -104,8 +104,23 @@ def build(csv_path: Path) -> tuple[list[dict], list[dict], list[dict]]:
     return questions, controls, checks
 
 
-def write_review_sheet(path: Path, questions: list[dict]) -> int:
-    """Two review slots per paraphrase, so two independent reviewers can sign off."""
+def existing_reviews(path: Path) -> dict[tuple[str, str, str], dict]:
+    """Reviewer decisions already recorded, keyed by question, wording and slot."""
+    if not path.is_file():
+        return {}
+    with path.open(encoding="utf-8-sig", newline="") as handle:
+        rows = list(csv.DictReader(handle))
+    return {(r.get("question_id", ""), str(r.get("variation", "")), str(r.get("review_slot", ""))): r
+            for r in rows if str(r.get("reviewer_id", "")).strip()}
+
+
+def write_review_sheet(path: Path, questions: list[dict], keep: dict | None = None) -> int:
+    """Two review slots per paraphrase, so two independent reviewers can sign off.
+
+    Rebuilding the question set must not cost a reviewer their work: decisions in
+    ``keep`` are written back for the paraphrase they belong to.
+    """
+    keep = keep or {}
     rows = 0
     with path.open("w", newline="", encoding="utf-8") as handle:
         writer = csv.DictWriter(handle, fieldnames=REVIEW_COLUMNS)
@@ -113,8 +128,14 @@ def write_review_sheet(path: Path, questions: list[dict]) -> int:
         for question in questions:
             for variation in (1, 2):
                 for slot in (1, 2):
-                    writer.writerow({"question_id": question["question_id"], "variation": variation,
-                                     "review_slot": slot, "reviewer_id": "", "meaning_preserved": "", "notes": ""})
+                    row = {"question_id": question["question_id"], "variation": variation,
+                           "review_slot": slot, "reviewer_id": "", "meaning_preserved": "", "notes": ""}
+                    kept = keep.get((question["question_id"], str(variation), str(slot)))
+                    if kept:
+                        row.update(reviewer_id=str(kept.get("reviewer_id", "")).strip(),
+                                   meaning_preserved=str(kept.get("meaning_preserved", "")).strip(),
+                                   notes=str(kept.get("notes", "")))
+                    writer.writerow(row)
                     rows += 1
     return rows
 
@@ -135,10 +156,13 @@ def convert(csv_path: Path, dataset_dir: Path, force: bool = False) -> dict:
                      "evidence_doc_id": doc_id_for(row["gold_source"].strip())} for row in controls]
     (dataset_dir / "control_questions.json").write_text(
         json.dumps(control_rows, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    review_rows = write_review_sheet(dataset_dir / "paraphrase_review.csv", questions)
+    review_path = dataset_dir / "paraphrase_review.csv"
+    previous = existing_reviews(review_path)
+    review_rows = write_review_sheet(review_path, questions, keep=previous)
     categories = sorted({question["category"] for question in questions})
     return {"dataset_dir": str(dataset_dir), "questions": len(questions),
             "by_category": {c: sum(1 for q in questions if q["category"] == c) for c in categories},
             "abstention_questions": sum(1 for q in questions if q["should_abstain"]),
             "control_items_kept_separately": len(control_rows),
-            "review_slots_to_fill": review_rows}
+            "review_slots_to_fill": review_rows,
+            "reviewer_decisions_preserved": len(previous)}
