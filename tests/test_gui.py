@@ -167,6 +167,23 @@ class LiveStudyTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, message):
                 self.app.live_config({"model": "deepseek-flash", **payload}, "run-d")
 
+    def test_a_closed_tab_is_not_a_server_error(self):
+        import contextlib
+        import io
+        from ccri.gui import Server
+
+        server = Server(self.app, 0)
+        try:
+            buffer = io.StringIO()
+            with contextlib.redirect_stderr(buffer):
+                try:
+                    raise ConnectionAbortedError(10053, "aborted by the host")
+                except ConnectionAbortedError:
+                    server.handle_error(None, ("127.0.0.1", 1))
+            self.assertEqual(buffer.getvalue(), "")
+        finally:
+            server.server_close()
+
     def test_a_smoke_run_is_labelled_as_such(self):
         folder = self.root / "data/outputs/civic-smoke"
         folder.mkdir(parents=True)

@@ -414,8 +414,13 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Security-Policy", "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'")
         if attachment:
             self.send_header("Content-Disposition", f'attachment; filename="{attachment}"')
-        self.end_headers()
-        self.wfile.write(data)
+        try:
+            self.end_headers()
+            self.wfile.write(data)
+        except ConnectionError:
+            # The tab was closed while the response was being written: there is
+            # nobody left to answer, and it is not a fault of the server.
+            self.close_connection = True
 
     def json(self, value: dict, status: int = 200) -> None:
         self.send(status, json.dumps(value, allow_nan=False).encode())
@@ -497,6 +502,17 @@ class Server(ThreadingHTTPServer):
     def __init__(self, app: Application, port: int = 0):
         self.app = app
         super().__init__(("127.0.0.1", port), Handler)
+
+    def handle_error(self, request, client_address) -> None:
+        """A browser that closes its tab mid-response is not a server error.
+
+        On Windows the abort surfaces as ConnectionAbortedError after the
+        response has been written, which otherwise prints a full traceback for
+        an event as ordinary as closing the page.
+        """
+        if isinstance(sys.exc_info()[1], ConnectionError):
+            return
+        super().handle_error(request, client_address)
 
 
 def main() -> None:
