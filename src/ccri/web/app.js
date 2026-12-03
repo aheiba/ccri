@@ -6,7 +6,7 @@ let state = null, detail = null, selectedRun = null, dataset = null, reviews = n
 let busy = false, fingerprint = '', notified = '';
 // A job that ended before this page was opened is history, not news: the server
 // keeps the last job in memory, so the first poll must not announce it.
-let bootKey = null;
+let bootKey = null, liveKey = '';
 function toast(message) {
   $('toast').textContent = message;
   $('toast').classList.remove('hidden');
@@ -71,6 +71,7 @@ async function poll() {
     }
     const next = JSON.stringify(state.runs);
     if (next !== fingerprint) {fingerprint = next; renderRuns(state.runs,'recentRuns',4);renderRuns(state.runs,'runList');researchRuns(state.runs);}
+    if (job.state === 'complete' && liveKey !== jobKey) {liveKey = jobKey; guard(loadLive);}
     if (job.state === 'complete' && notified !== job.run + ':' + job.completed_at) {
       notified = job.run + ':' + job.completed_at;
       toast('Complete. Click View this experiment to open your results.');
@@ -171,7 +172,7 @@ async function loadLive() {
   parts.push('API key: ' + live.key);
   $('liveStatus').textContent = parts.join('  ·  ');
 }
-$('liveCorpus').onclick = () => guard(async () => {await start('live-corpus'); await loadLive();});
+$('liveCorpus').onclick = () => guard(async () => {await start('live-corpus',{refetch:$('liveRefetch').checked}); await loadLive();});
 $('liveQuestions').onclick = () => guard(async () => {await start('live-questions'); await loadLive();});
 $('liveRun').onclick = () => guard(async () => {
   const payload = {model:$('liveModel').value.trim(), limit:$('liveLimit').value, runs:$('liveRuns').value,

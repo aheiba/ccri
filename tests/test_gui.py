@@ -167,6 +167,15 @@ class LiveStudyTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, message):
                 self.app.live_config({"model": "deepseek-flash", **payload}, "run-d")
 
+    def test_fetching_an_existing_corpus_is_not_an_error(self):
+        self.fake_dataset()
+        (self.root / "data-civic/documents.json").write_text(
+            '[{"doc_id": "d", "version": "b4f02535699245144704584e427086b3524f1c29"}]', encoding="utf-8")
+        self.app._live_worker("live-corpus", {}, "")
+        self.assertEqual(self.app.job["state"], "complete")
+        self.assertIn("already in place", self.app.job["message"])
+        self.assertIsNone(self.app.job.get("error"))
+
     def test_the_frozen_config_records_the_overrides(self):
         self.fake_dataset()
         path = self.app.live_config({"model": "deepseek-flash", "limit": "8", "runs": "2",

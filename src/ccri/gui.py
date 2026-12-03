@@ -14,6 +14,7 @@ import mimetypes
 import os
 import re
 import secrets
+import shutil
 import sys
 import threading
 import traceback
@@ -254,6 +255,19 @@ class Application:
         try:
             if action == "live-corpus":
                 from . import civic
+                target = self.root / self.LIVE_DIR / "documents.json"
+                if target.is_file() and payload.get("refetch"):
+                    for path in (target, self.root / self.LIVE_DIR / "documents"):
+                        if path.is_dir():
+                            shutil.rmtree(path, ignore_errors=True)
+                        elif path.exists():
+                            path.unlink()
+                if target.is_file():
+                    existing = read_json(target)
+                    commit = (existing[0].get("version") if existing else "") or self.LIVE_COMMIT
+                    self.update(f"Corpus already in place: {len(existing)} documents at {commit[:7]}. "
+                                f"Nothing to fetch.", 100, state="complete", completed_at=now())
+                    return
                 self.update("Fetching the pinned CivicActions corpus…", 10)
                 summary = civic.build_dataset(self.root, self.LIVE_DIR, civic.DEFAULT_REPO, self.LIVE_COMMIT,
                                               list(self.LIVE_DIRS),
