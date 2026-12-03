@@ -33,7 +33,7 @@ const fileUrl = (run, path) => '/file?run=' + encodeURIComponent(run) + '&path='
 const download = (run, path, label) => '<a class="button secondary tiny" href="' + fileUrl(run,path) + '">' + esc(label) + '</a>';
 function renderRuns(runs, id, limit) {
   const shown = limit ? runs.slice(0,limit) : runs;
-  $(id).innerHTML = shown.length ? shown.map(r => '<div class="runrow"><div><strong>' + esc(r.name) + '</strong><div class="rundate">' + esc(new Date(r.started_at).toLocaleString()) + ' · ' + r.responses + ' answers · ' + esc(r.status) + '</div></div><div class="actions"><span class="tag ' + (r.source === 'simulated' || r.simulation ? 'orange' : '') + '">' + (r.source === 'simulated' || r.simulation ? 'SIMULATED' : 'HUMAN STUDY') + '</span><button class="button secondary tiny" data-run="' + esc(r.name) + '">Open experiment</button></div></div>').join('') : '<div class="empty">No experiments yet. Click Run small demo to begin.</div>';
+  $(id).innerHTML = shown.length ? shown.map(r => '<div class="runrow"><div><strong>' + esc(r.name) + '</strong><div class="rundate">' + esc(new Date(r.started_at).toLocaleString()) + ' · ' + r.responses + ' answers · ' + esc(r.status) + '</div></div><div class="actions"><span class="tag ' + (r.smoke || r.source === 'simulated' || r.simulation ? 'orange' : '') + '">' + (r.source === 'simulated' || r.simulation ? 'SIMULATED' : r.smoke ? 'SMOKE TEST' : 'HUMAN STUDY') + '</span><button class="button secondary tiny" data-run="' + esc(r.name) + '">Open experiment</button></div></div>').join('') : '<div class="empty">No experiments yet. Click Run small demo to begin.</div>';
   $(id).querySelectorAll('[data-run]').forEach(b => b.onclick = () => guard(() => openRun(b.dataset.run)));
 }
 function formLinks() {
@@ -99,8 +99,9 @@ async function openRun(name, navigate = true) {
   $('runDetail').classList.remove('hidden');
   $('detailTitle').textContent = name;
   const simulated = detail.manifest.rating_source === 'simulated' || detail.manifest.simulation;
-  $('detailTag').textContent = simulated ? 'SIMULATED EXPERIMENT' : 'HUMAN STUDY';
-  $('detailTag').className = 'tag' + (simulated ? ' orange' : '');
+  const smoke = detail.manifest.smoke_test || detail.manifest.gate_bypassed;
+  $('detailTag').textContent = simulated ? 'SIMULATED EXPERIMENT' : smoke ? 'SMOKE TEST · NOT A RESULT' : 'HUMAN STUDY';
+  $('detailTag').className = 'tag' + (simulated || smoke ? ' orange' : '');
   $('detailInfo').textContent = 'Saved in: ' + state.root + ' / data / outputs / ' + name;
   $('resultsPanel').classList.toggle('hidden',!detail.summary);
   $('notAnalyzed').classList.toggle('hidden',!!detail.summary);

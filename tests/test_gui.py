@@ -167,6 +167,18 @@ class LiveStudyTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, message):
                 self.app.live_config({"model": "deepseek-flash", **payload}, "run-d")
 
+    def test_a_smoke_run_is_labelled_as_such(self):
+        folder = self.root / "data/outputs/civic-smoke"
+        folder.mkdir(parents=True)
+        (folder / "manifest.json").write_text(json.dumps({
+            "status": "evaluated", "rating_source": "human", "simulation": False,
+            "smoke_test": True, "gate_bypassed": True, "responses": 8,
+            "started_at": "2026-12-03T10:00:00+00:00", "started": "2026-12-03T10:00:00+00:00",
+        }), encoding="utf-8")
+        listed = next(r for r in self.app.inventory() if r["name"] == "civic-smoke")
+        self.assertTrue(listed["smoke"])
+        self.assertFalse(listed["simulation"])
+
     def test_fetching_an_existing_corpus_is_not_an_error(self):
         self.fake_dataset()
         (self.root / "data-civic/documents.json").write_text(

@@ -61,6 +61,7 @@ class Application:
                 analysis = sorted(p for p in folder.iterdir() if p.is_dir() and (p / "summary.csv").exists())
                 runs.append({"name": folder.name, "status": "results ready" if analysis else manifest["status"],
                              "source": manifest["rating_source"], "simulation": manifest["simulation"],
+                             "smoke": bool(manifest.get("smoke_test") or manifest.get("gate_bypassed")),
                              "responses": manifest.get("responses", 0), "started_at": manifest["started_at"],
                              "analysis": [p.name for p in analysis]})
             except (OSError, ValueError, KeyError):
