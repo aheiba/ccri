@@ -1,227 +1,214 @@
 # Chapter 3: Research Methodology
 
-> Dissertation-facing chapter. `docs/METHODOLOGY.md` remains the implementation
-> map that traces each paragraph to a module; this file is the text that goes
-> into the thesis. Prose is ~1,450 words excluding headings and equations,
-> inside the 1,000–1,500 handbook limit.
+> Dissertation-facing chapter, written against the code at `fa17762` (the
+> `feature/deepseek-civic` head). Prose is ~1,470 words excluding headings and
+> equations, inside the 1,000–1,500 handbook limit.
 
 ## 3.1 Introduction
 
-This chapter sets out how the Consistency-Calibrated Reliability Index (CCRI)
-is constructed, validated and operated. It follows the handbook sequence —
-approach, data, method, algorithm choice, strategy, limitations — and adds a
-section the handbook does not require but the argument does: the conditions
-under which a frozen index may still be trusted.
+This chapter sets out how the Consistency-Calibrated Reliability Index (CCRI) is
+constructed, validated and operated. It follows the handbook sequence — approach,
+data, method, algorithm choice, strategy, limitations — and closes with the
+conditions under which a fitted index may still be trusted.
 
-The design is quantitative and controlled. No quantity entering the index
-depends on the researcher's interpretation: each is either computed from text by
-a stated rule or recorded by an independent rater. The response is the unit
-whose acceptability is predicted; the base question is the unit of inference,
-because nine answers to one question are not nine independent observations.
-Improvement over the baselines is tested, never assumed.
+The design is quantitative and controlled. No quantity entering the index depends
+on the researcher's interpretation: each is either computed from text by a stated
+rule or recorded by an independent rater. The answer is the unit whose
+acceptability is predicted; the base question is the unit of inference, because
+nine answers to one question are not nine independent observations. Improvement
+over the baselines is tested, never assumed.
 
 ## 3.2 Research Approach
 
 ### 3.2.1 Working principle
 
 A retrieval-augmented system takes a question $q$, retrieves passages
-$D_q \subset D$, and generates an answer $a = f(q, D_q)$. Reliability is defined
-operationally as the probability that a competent reviewer accepts $a$ under a
-fixed rubric.
+$D_q \subset D$ from a frozen corpus, and generates an answer $a = f(q, D_q)$.
+Reliability is defined operationally as the probability that a competent reviewer
+accepts $a$ under a fixed rubric.
 
-Three signal families are recorded for every answer. *Quality* describes the
-answer on four rubric dimensions. *Consistency* describes the relation between
-that answer and the other eight answers to the same question. *Integrity*
-records whether the answer abstains and whether the retrieved evidence could
-support it. References enter evaluation and annotation; they never enter
-generation, and human outcomes never enter feature construction.
+Three signal families are recorded. *Quality* scores the answer on four rubric
+dimensions against a reference answer. *Consistency* relates the answer to the
+other eight answers to the same question, and is split into agreement with
+repetitions of the same wording and agreement with the other wordings. *Integrity*
+records whether the answer abstains and whether a refusal was justified.
 
-The pipeline runs in six stages: freeze corpus, questions, settings and split;
-retrieve and generate three answers per wording; score quality; compute pairwise
-semantic relations; collect independent blinded ratings; fit and evaluate the
-calibrated index on question-disjoint partitions.
+Corpus, questions, generation settings and the analysis split are frozen before
+any rating outcome exists. A run whose paraphrase review is incomplete is marked a
+smoke test and cannot be reported as a result.
 
 ### 3.2.2 Working equations
 
-Retrieval scores passages by cosine similarity between TF-IDF vectors of the
-query and the chunk, with a dense-embedding alternative available through the
-local model server. For a question with $n=9$ answers there are $n(n-1)/2=36$
-unordered pairs. With $A(i,j)=1$ when the relation between answers $i$ and $j$
-is compatible or a justified joint abstention:
+Each answer receives four judge scores in $[0,1]$, giving the quality vector $Q_i$.
+For the nine answers to one base question, similarity to peers is computed from
+the answer vectors:
 
 $$
-S_i=\frac{1}{n-1}\sum_{j\neq i} A(i,j)
+S^{\text{within}}_i=\frac{1}{n_w}\sum_{j\in W(i)}\cos(a_i,a_j),
+\qquad
+S^{\text{across}}_i=\frac{1}{n_a}\sum_{j\in P(i)}\cos(a_i,a_j)
 $$
 
-Contradiction, material-omission and abstention-mismatch rates use the same
-denominator. Lexical cosine is computed separately and is never treated as a
-semantic entailment test.
+where $W(i)$ are the repetitions of the same wording and $P(i)$ the answers to the
+other wordings. The two are reported separately because a model can be perfectly
+stable under repetition and unstable under paraphrasing, and that case is the
+subject of the study.
 
-With $x_i=(Q_i,C_i)$ standardised on development questions only:
-
-$$
-\text{CCRI}_i=\sigma\!\left(\beta_0+\beta^{\top}z_i\right),
-\qquad \sigma(z)=\frac{1}{1+e^{-z}}
-$$
-
-Because a probability is not by itself a measurement, every score is also
-reported as a conformal prediction set. With nonconformity $s(x,y)=1-\hat p_y(x)$
-and $\lceil\cdot\rceil$ the ceiling:
+Four models are compared on identical held-out questions:
 
 $$
-\hat q=\text{Quantile}_{\lceil (n+1)(1-\alpha)\rceil/n}\{s_1,\dots,s_n\},
-\qquad C(x)=\{y: s(x,y)\leq \hat q\}
+\text{quality}=\bar Q_i,\qquad
+\text{calibrated quality}=\sigma(\beta_0+\beta^{\top}Q_i),\qquad
+\text{CCRI}=\sigma(\beta_0+\beta^{\top}[Q_i,C_i])
 $$
 
-$C(x)$ contains the true label with probability at least $1-\alpha$ on unseen
-questions, provided calibration and deployment questions are exchangeable. A
-set holding both labels means the instrument abstains.
+The estimand is the paired difference in Brier score, a proper score for a
+probability:
+
+$$
+\Delta=\text{Brier}(\text{CCRI})-\text{Brier}(\text{calibrated quality}),
+\qquad
+\text{Brier}=\frac{1}{n}\sum_i (p_i-y_i)^2
+$$
+
+A calibrated probability is still one number, so each model also produces a
+prediction set. With nonconformity $s_i=|y_i-p_i|$ and threshold $\hat q$ the
+$(1-\alpha)$ quantile on a calibration half of the questions:
+
+$$
+C(x)=\{y: |y-\hat p(x)|\leq \hat q\}
+$$
+
+Coverage is measured on the other half, which was not used to choose $\hat q$. A
+set of size two means the instrument declines to decide.
 
 ## 3.3 Research Methodology
 
 ### 3.3.1 Data collection
 
-All primary data are generated in a controlled environment. No confidential
-employer document is used. The corpus is synthetic but written to mirror real
-internal policy: numbered clauses, explicit thresholds, named approvers and
-conditions that change the correct action.
+Two corpora are supported by the same pipeline. The shipped synthetic corpus has
+thirty policy documents across fifteen enterprise topics, each as a policy and a
+matching procedure; it exists so the software can be tested without network access
+or model weights. The live study uses the CivicActions Guidebook, a public policy
+corpus under CC BY 4.0, cloned at a pinned commit so that the documents and their
+hashes are the same on any machine and any day. The converted documents carry the
+pinned commit as their version, so a frozen run manifest records exactly which
+guidebook text produced which answer.
 
-### 3.3.2 Corpus construction
+The second corpus matters methodologically: synthetic policy text is cleaner and
+more templated than anything an organisation holds, and it flatters any method
+that leans on lexical overlap.
 
-Thirty documents cover fifteen enterprise topics, each as a policy and a
-matching procedure, so that synthesis questions genuinely require two passages.
-Every document carries a version, an effective date and a content hash, and the
-hash is frozen with the run.
+### 3.3.2 Corpus and question construction
 
-### 3.3.3 Question and paraphrase construction
+Documents are chunked at 250 words with a 40-word overlap for the guidebook and at
+90 words with a 15-word overlap for the synthetic corpus; four passages are
+retrieved per query. Sixty base questions are written, fifteen in each of four
+categories: factual lookup, procedural interpretation, multi-passage synthesis,
+and questions the corpus cannot answer. Each base question has a reference answer
+and the claims a judge may check, plus two paraphrases.
 
-Sixty base questions are written, fifteen in each of four categories: factual
-lookup, procedural interpretation, multi-passage synthesis, and
-insufficient-evidence cases where a justified abstention is the correct answer.
-Each question has three wordings and three repetitions, giving 540 responses and
-2,160 unordered comparisons.
+Rewordings are constrained. Each candidate must be confirmed by two independent
+reviewers that it preserves intent, scope, conditions and answerability; both
+approvals are recorded, and the live configuration refuses to run without them.
+Three repetitions per wording at non-zero temperature make run-to-run variance
+exist and let it be separated from paraphrase variance.
 
-Rewordings are constrained. Two people must independently confirm that a
-candidate preserves intent, scope, conditions and answerability; both approvals
-are recorded and the live configuration refuses to run without them. Automatic
-topic and number screens are diagnostics, not approvals.
+### 3.3.3 Human annotation
 
-### 3.3.4 Human annotation
+Raters score acceptance blind, using the rubric in `docs/ANNOTATION.md`, without
+seeing automatic scores or each other's ratings. Agreement is reported as Cohen's
+$\kappa$ with raw agreement. With two raters disagreements are adjudicated; with
+three, strict majority. A tie stays excluded until a revised file resolves it, and
+every drop is counted rather than silently removed.
 
-Raters score acceptance and the four dimensions blind, under the rubric in
-`docs/ANNOTATION.md`, without seeing automatic scores or each other's work.
-Agreement is reported as Cohen's $\kappa$ and raw agreement for every rater
-pair, alongside the count of annotations, missing ratings and unresolved ties.
-With two raters disagreements are adjudicated; with three, strict majority is
-used. A tie stays excluded until a revised file resolves it.
+The ethics position is recorded in `docs/ethics/CLEARANCE_RECORD.md`: the
+supervisor's written reply of 3 December 2026 treats the machine run as involving
+no human participants, and the clearance form on file governs the stages that do.
+Publication would require formal approval from the involved parties.
 
-### 3.3.5 Parametric explanation
+### 3.3.4 Parametric explanation
 
-The record for each response contains the question and variation identifiers,
-the seed, the answer, the complete retrieved passages with document versions and
-chunk offsets, retrieval similarities, and the model and settings metadata.
-Quality contributes four dimensions in $[0,1]$; consistency contributes five
-batch features: semantic consistency, contradiction rate, material-omission
-rate, abstention-mismatch rate and lexical cosine. Citations and document
-identifiers are stripped before any text measurement, so a correct answer is not
-penalised for the marker that cites its source.
+Each response records the base question, wording, repetition, seed, answer text,
+the retrieved passages with document identifiers and offsets, retrieval
+similarities, judge scores with model and settings, the consistency features and
+the label. Citations and document identifiers are stripped before text measurement,
+so a correct answer is not penalised for the marker that cites its source.
 
 ## 3.4 Suitable AI Approach
 
-Sparse TF-IDF cosine retrieval is the reference implementation because it is
-deterministic and auditable; dense embeddings through the local model server
-provide the alternative. A retrieval model that is itself sensitive to wording
-is appropriate here, because paraphrase sensitivity is the phenomenon under
-test.
+Two provider families are supported. The offline mock generator and heuristic
+judge exist so the pipeline can be exercised without network access; they are
+explicitly not evidence about model behaviour. The live configuration uses the
+DeepSeek API for both generation and judging, at temperature 0.7 for generation and
+0 for judging, with bounded retries and a concurrency limit.
 
-The language model answers from retrieved evidence only. The rubric judge is a
-measured instrument rather than an oracle: its outputs are validated for range
-and finiteness, its behaviour is reported, and its biases are treated as noise.
-The offline heuristic exists so the software can be tested without model weights;
-it is explicitly not evidence about judge quality.
+The judge shares a model family with the generator, which makes its scores
+non-independent. This is declared as a limitation rather than corrected.
 
 Logistic regression is preferred to a flexible learner because the effective
 sample is small, the relationship is expected to be close to monotonic, and the
-coefficients can be inspected. L2 regularisation limits instability but cannot
-solve low sample size, poor labels or domain shift.
+coefficients can be inspected. Regularisation limits instability but cannot repair
+low sample size or poor labels.
 
 ## 3.5 Research Strategy
 
-### 3.5.1 Baselines
+### 3.5.1 Models compared
 
-Four models are compared on identical held-out rows: raw quality, raw
-consistency, calibrated quality-only, and the full index. The calibrated
-quality-only comparison isolates the value of consistency from the value of
-calibration itself, which is the study's central claim. Raw consistency exists
-to show that agreement alone cannot substitute for quality.
+Four models are compared on identical held-out rows: raw quality, raw consistency,
+calibrated quality-only, and the full index. The calibrated comparison isolates the
+value of consistency from the value of calibration itself, so calibration is never
+credited to the index. Raw consistency exists to show that agreement alone cannot
+substitute for quality.
 
 ### 3.5.2 Validation design
 
-The question split is frozen at 42 development and 18 held-out groups before any
-rating outcome exists, stratified by category, with no question identifier
-crossing partitions. Any model or threshold choice beyond the specified
-implementation would require grouped development-only validation.
+The question split is stratified by category, set at 70/30, and frozen before
+rating outcomes exist: forty-two development questions and eighteen held-out ones,
+with no question identifier crossing partitions. Discrimination is reported as ROC
+AUC and average precision, probability quality as Brier score and expected
+calibration error, and agreement rate at a 0.5 threshold.
 
-The primary comparison is the paired difference in mean question Brier score.
-Whole held-out questions are resampled with replacement, retaining every answer
-in a selected group and using the same resampled groups for all models. Brier,
-reliability bins and expected calibration error are reported beside ROC AUC,
-average precision and acceptance agreement at 0.5. The interval reflects
-uncertainty over held-out questions conditional on the fitted model; it does not
-include refitting, rater or judge uncertainty, and eighteen groups give limited
-precision. Exploratory comparisons are not described as confirmatory tests.
-
-### 3.5.3 Offline implementation
-
-The demonstration runs end to end without network access or model downloads,
-using a deterministic generator and simulated raters so that the software
-behaviour can be tested. Its outputs are labelled as simulation wherever they
-appear and are not evidence of human alignment.
+Every metric carries an interval from a bootstrap that resamples base questions,
+using the same resamples for all models and comparing each against the full index.
+The decision rule is fixed in advance: an interval entirely below zero means
+consistency adds value, entirely above zero means it hurts and is reported, and an
+interval spanning zero means no detectable difference at this sample size.
 
 ## 3.6 Operating the Instrument
 
-Human ratings fit and validate the index; they do not compute it. Once fitted,
-the index is frozen into an artifact of coefficients, a scaler and one conformal
-threshold. Scoring an answer then needs no rater, no network and no retraining.
+Human ratings fit and validate the index; they do not compute it. `freeze` writes
+the fitted model to a file with its feature order, scaler, coefficients and
+provenance. `score` applies that file to a later batch without any rater. `drift`
+compares a reference batch with a current one, feature by feature, using the
+Kolmogorov–Smirnov statistic.
 
-Two frozen modes are maintained. The full mode uses all nine features and
-therefore requires the batch of nine generations that consistency needs. The
-quality mode uses the four quality dimensions and can score a single answer as
-it arrives. The difference in held-out Brier between them is the measured price
-of consistency, and it is reported rather than assumed.
+The artifact records what it was fitted on, because that is what voids it: a change
+to the judge model or prompt, to the corpus, or to retrieval leaves the
+coefficients uncalibrated, whatever the score says. Monitoring detects a corpus or
+retrieval change without labels; a judge change must be recorded by the operator.
+A minimum number of labelled answers is required before freezing, so an artifact
+cannot be produced from a sample too small to support it.
 
-A frozen index is only interpretable while the workload resembles the
-calibration set. Monitoring therefore compares each incoming batch against the
-frozen snapshot using the population stability index and a two-sample
-Kolmogorov–Smirnov statistic, on every feature and on the score distribution.
-Neither statistic needs labels, so monitoring is free. Three events void the
-calibration and require a refit: a change to the judge model or prompt, a change
-to the corpus, or a change to retrieval. A small audit sample re-estimates
-calibration between full refits.
-
-The instrument gates and prioritises; it does not replace review of high-stakes
-answers. Where an answer would authorise a payment, an access grant or a
-regulatory notification, an escalated set is a signal to route the case to a
-person, not a licence to proceed automatically.
+The instrument gates and prioritises. Where an answer would authorise a payment, an
+access grant or a regulatory notification, an ambiguous set means route the case to
+a person, not proceed.
 
 ## 3.7 Limitations in Research Methodology
 
-The synthetic corpus is narrow, clean and templated, and the number of
-independent question groups is small; new questions can share topics and source
-documents across partitions, so this validates neither enterprise deployment nor
-unseen-domain performance.
+The number of independent base questions is small, so all inference is at question
+level and the intervals are wide by construction. The split is by question, not by
+topic, so a subject may appear in both partitions; this limits claims of
+generalisation to unseen documents.
 
-The offline heuristic and the simulated raters share the same artificial
-representation of the reference. Their apparent agreement, and the
-demonstration's model performance, cannot establish validity with real people.
-Live judges may prefer wording styles, miss contradictions, overreward
-similarity or differ across model versions, and reference answers themselves
-require independent checking.
+The judge shares a model family with the generator, so its scores are not
+independent measurements and are not treated as a substitute for human judgement.
+Paraphrases are authored and hand-verified rather than crowd-sourced, which limits
+how far they represent real user phrasing. The demo runs on a mock provider with
+simulated raters: it demonstrates that the software works and is not evidence about
+human agreement.
 
-The index is batch-dependent and incurs additional retrieval, generation and
-pairwise-judge cost, and the current pair algorithm is quadratic in answers per
-question. Labels may be missing or disputed, and consensus hides disagreement.
-The coverage guarantee is marginal: it holds on average over exchangeable
-questions, not for every individual answer. A high value means that answers like
-the sampled ones were usually accepted; it does not certify every future answer
-and says nothing about privacy, fairness or security.
+Finally, the coverage guarantee is marginal — it holds on average over exchangeable
+questions, not for every answer — and a high index value means that answers like
+the sampled ones were usually accepted. It does not certify every future answer,
+and it says nothing about privacy, fairness or security.
