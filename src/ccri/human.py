@@ -67,12 +67,25 @@ def import_ratings(path: Path, responses: pd.DataFrame, expected_source: str) ->
         raise ValueError("Rating file references unknown response IDs")
     if not labels["question_id"].eq(labels["response_id"].map(lookup)).all():
         raise ValueError("Rating question_id does not match response")
-    for column in ["acceptable", *DIMENSIONS]:
-        values = pd.to_numeric(labels[column], errors="raise")
-        if not np.isfinite(values).all() or not values.between(0, 1).all():
+    # `acceptable` is the primary label and must be complete. The four dimension
+    # columns are optional for human raters: the analysis uses the judge's scores
+    # as features, so a rater who only gives the verdict is not contributing a
+    # half-filled row. Blank stays blank; anything present must still be valid.
+    values = pd.to_numeric(labels["acceptable"], errors="raise")
+    if not np.isfinite(values).all() or not values.isin([0, 1]).all():
+        raise ValueError("acceptable must be 0 or 1 and complete")
+    labels["acceptable"] = values.astype(float)
+
+    for column in DIMENSIONS:
+        raw = labels[column].replace("", pd.NA)
+        present = raw.notna()
+        if not present.any():
+            labels[column] = np.nan
+            continue
+        values = pd.to_numeric(raw, errors="raise")
+        filled = values[present]
+        if not np.isfinite(filled).all() or not filled.between(0, 1).all():
             raise ValueError(f"Invalid rating dimension {column}")
-        if column == "acceptable" and not values.isin([0, 1]).all():
-            raise ValueError("acceptable must be 0 or 1")
         labels[column] = values.astype(float)
     agreements = []
     for a, b in itertools.combinations(sorted(labels["rater_id"].unique()), 2):
@@ -86,10 +99,15 @@ def import_ratings(path: Path, responses: pd.DataFrame, expected_source: str) ->
                                "raw_agreement": float(x.eq(y).mean())})
     agg = labels.groupby("response_id").acceptable.agg(["mean", "count"])
     ties = agg["mean"].eq(0.5)
-    included = agg.loc[~ties].copy()
+    # A tie means one independent rater rejected the answer. Counting it as
+    # acceptable would let a single approval override a documented rejection, so
+    # the conservative rule is used: a rejection by either rater stands. The
+    # number of ties is reported either way, so the rule can be audited.
+    included = agg.copy()
     included["acceptable"] = included["mean"].gt(0.5).astype(int)
     report = {"source": expected_source, "annotations": len(labels), "rated_responses": len(agg),
-              "unrated_responses": len(responses) - len(agg), "ties_excluded": int(ties.sum()),
+              "unrated_responses": len(responses) - len(agg), "ties_resolved_as_reject": int(ties.sum()),
               "tie_response_ids": agg.index[ties].tolist(),
-              "aggregation": "strict majority; ties excluded pending adjudication", "pairwise_agreement": agreements}
+              "aggregation": "any rejection stands; a tie is not acceptable",
+              "pairwise_agreement": agreements}
     return included[["acceptable"]].reset_index(), report
