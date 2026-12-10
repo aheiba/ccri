@@ -1,0 +1,47 @@
+question_id,variation,review_slot,reviewer_id,meaning_preserved,notes
+Q005,2,1,Mahmoud,0,Adds managed-device restriction and annual frequency.
+Q006,2,1,Mahmoud,0,Assumes CAD currency and drops Canadian employee eligibility.
+Q007,1,1,Mahmoud,0,Assumes days as the unit.
+Q008,2,1,Mahmoud,0,Drops US employee scope.
+Q009,1,1,Mahmoud,0,Adds Unanet and asks for smallest unit.
+Q009,2,1,Mahmoud,0,Changes exact increments to a choice between hours and smaller chunks.
+Q010,1,1,Mahmoud,0,Drops written notice and introduces a minimum.
+Q010,2,1,Mahmoud,0,Drops written notice.
+Q011,1,1,Mahmoud,0,Restricts immediate family to three relationships.
+Q011,2,1,Mahmoud,0,Adds per occurrence and drops explicit days.
+Q013,2,1,Mahmoud,0,Assumes weeks.
+Q015,2,1,Mahmoud,0,Assumes weeks and drops speaking engagement context.
+Q017,1,1,Mahmoud,0,Time off is broader than vacation.
+Q017,2,1,Mahmoud,0,Time off is broader than vacation.
+Q019,2,1,Mahmoud,0,Adds a deadline.
+Q020,2,1,Mahmoud,0,Asks who rather than how.
+Q022,2,1,Mahmoud,0,Adds first-day restriction.
+Q024,2,1,Mahmoud,0,Restricts selection to the no-volunteer scenario.
+Q026,2,1,Mahmoud,0,Drops Canadian scope and narrows absence to emergencies and notification only.
+Q029,2,1,Mahmoud,0,Adds first two months.
+Q030,2,1,Mahmoud,0,Drops daily entry deadline and adds after-period condition.
+Q031,1,1,Mahmoud,0,Assumes a prerequisite instead of asking when access starts.
+Q032,1,1,Mahmoud,0,Assumes 90 days and broadens quitting to leaving.
+Q032,2,1,Mahmoud,0,Broadens quitting to leaving and narrows outcome to recoupment.
+Q035,1,1,Mahmoud,0,Assumes a reimbursement rate rather than method.
+Q035,2,1,Mahmoud,0,Adds overnight restriction.
+Q036,1,1,Mahmoud,0,Assumes a mileage rate and narrows questions to travel expenses.
+Q037,1,1,Mahmoud,0,Drops Unanet project specificity and broadens vacation to time off.
+Q037,2,1,Mahmoud,0,Drops Unanet project specificity and broadens vacation to leave.
+Q039,1,1,Mahmoud,0,Assumes minimum and approval; changes overtime requirement to yes/no.
+Q040,1,1,Mahmoud,0,Restricts vendors to hardware and software brands.
+Q041,1,1,Mahmoud,0,Adds 30/60/90-day milestones and drops later performance-problem condition.
+Q042,1,1,Mahmoud,0,Narrows sprint organisation to duration.
+Q042,2,1,Mahmoud,0,Narrows sprint organisation to duration.
+Q043,2,1,Mahmoud,0,Changes 60 days to two months and drops US tech stipend qualifier.
+Q045,2,1,Mahmoud,0,Assumes the period ending on the 15th is the first semi-monthly period.
+Q048,2,1,Mahmoud,0,Changes amount to existence and narrows degrees to graduate school.
+Q051,1,1,Mahmoud,0,Drops five-year condition and changes duration to existence.
+Q051,2,1,Mahmoud,0,"Drops exact five-year condition, adds paid leave and changes duration to eligibility."
+Q052,1,1,Mahmoud,0,Narrows all job levels to senior engineers.
+Q053,1,1,Mahmoud,0,Broadens layoff to termination and drops explicit amount.
+Q053,2,1,Mahmoud,0,Broadens layoff to any employment ending and changes amount to existence.
+Q054,2,1,Mahmoud,0,Drops performance and percentage qualifiers; asks existence and calculation.
+Q057,2,1,Mahmoud,0,Drops ergonomic and home-office qualifiers and changes amount to existence.
+Q059,1,1,Mahmoud,0,Broadens ChatGPT to generative AI tools and changes policy content to yes/no.
+Q059,2,1,Mahmoud,0,Broadens ChatGPT to AI chatbots and drops explicit AI Usage Policy reference.

@@ -10,3 +10,7 @@ gui-installation.json
 data/outputs/*
 !data/outputs/.gitkeep
 data-civic/
+
+# third-party corpus clone and generated results
+data/guidebook/
+results/

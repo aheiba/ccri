@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paraphrase review — CCRI</title>
+<style>
+:root{--ink:#172d39;--muted:#60757b;--paper:#f5f5ef;--white:#fff;--line:#dce4df;
+--teal:#17645a;--light:#e9f3ed;--orange:#a94e20;--red:#9b2c2c;--soft-orange:#fdf3e7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 -apple-system,Segoe UI,Arial,sans-serif}
+header{background:var(--teal);color:#fff;padding:16px 22px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+header h1{margin:0;font-size:17px;font-weight:600}
+header .meta{font-size:12.5px;color:#cfe3dd}
+main{max-width:900px;margin:0 auto;padding:22px}
+.bar{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin:10px 0 18px}
+.bar i{display:block;height:100%;background:var(--teal);width:0;transition:width .2s}
+.card{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-bottom:16px}
+.tag{font:11.5px/1.4 ui-monospace,monospace;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.q{font-size:17px;color:var(--teal);margin:6px 0 14px;font-weight:550}
+.lbl{font-size:11px;font-weight:600;letter-spacing:.06em;color:var(--muted);text-transform:uppercase;margin-top:10px}
+.box{background:var(--light);border-radius:6px;padding:10px 12px;margin-top:5px;font-size:15px}
+.hint{background:var(--soft-orange);border-left:3px solid var(--orange);padding:9px 12px;border-radius:5px;
+margin-top:12px;font-size:13px;color:#6b3a12}
+.actions{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+button{font:inherit;border-radius:8px;border:1px solid var(--line);background:#fff;padding:9px 16px;cursor:pointer}
+button.primary{background:var(--teal);border-color:var(--teal);color:#fff}
+button.reject{background:#fff;border-color:var(--red);color:var(--red)}
+button:disabled{opacity:.5;cursor:default}
+input,textarea{font:inherit;border:1px solid var(--line);border-radius:7px;padding:8px 10px;width:100%;background:#fff}
+textarea{min-height:52px;resize:vertical;margin-top:10px}
+.done{text-align:center;padding:40px 20px;color:var(--muted)}
+.kbd{font:11px ui-monospace,monospace;color:var(--muted)}
+footer{max-width:900px;margin:0 auto;padding:0 22px 50px;font-size:12.5px;color:var(--muted)}
+</style></head>
+<body>
+<header>
+  <h1>Paraphrase review</h1>
+  <span class="meta" id="progress">0 of 0 decided</span>
+  <span style="margin-left:auto" class="meta">CCRI · CivicActions question set</span>
+</header>
+<main>
+  
+  <div class="card">
+    <div class="tag">The five rules (v2)</div>
+    <ol style="margin:10px 0 0;padding-left:20px;font-size:14px">
+      <li><b>No assumed values.</b> Do not introduce a unit, currency, date or number the original does not state.</li>
+      <li><b>Identical scope.</b> Same population, same benefit, same leave type. Widening and narrowing both fail.</li>
+      <li><b>Qualifiers survive.</b> <i>written</i>, <i>US</i>, <i>ergonomic</i>, <i>per occurrence</i> must remain.</li>
+      <li><b>Same answer type.</b> Amount stays amount, process stays process, requirement does not become yes/no.</li>
+      <li><b>No added detail.</b> A tool name or a frequency is a scope change.</li>
+    </ol>
+    <p style="margin:10px 0 0;font-size:13px;color:var(--muted)">Allowed: abbreviations of the same term, synonyms of the same referent,
+    word order, voice, register. When the rules do not settle it, reject.</p>
+  </div>
+  <div class="card" id="setup">
+    <div class="tag">Before you start</div>
+    <p style="margin:8px 0 14px">Two wordings of one question. Approve a pair only when the paraphrase keeps the
+      intent, the scope (who it applies to), every condition, and the same answerability — a paraphrase must not turn
+      an unanswerable question into an answerable one, or the reverse. Reject anything that adds a condition, drops
+      one, widens or narrows the scope, assumes a unit of measurement, or changes what is being asked.</p>
+    <label class="lbl" for="rid">Your reviewer ID (initials are enough)</label>
+    <input id="rid" placeholder="reviewer-B" autocomplete="off">
+    <label class="lbl" for="slot">Which reviewer slot is this?</label>
+    <select id="slot" style="font:inherit;border:1px solid var(--line);border-radius:7px;padding:8px 10px;width:100%;background:#fff">
+      <option value="1">Slot 1</option><option value="2">Slot 2</option>
+    </select>
+    <div class="actions"><button class="primary" id="start">Start reviewing</button></div>
+    <p class="kbd" style="margin-top:10px"><a href="#" id="reset">Clear any saved progress in this browser</a></p>
+    <p class="kbd" style="margin-top:12px">Keyboard: A approve · R reject · S skip. Progress is saved in this browser.</p>
+  </div>
+  <div class="bar"><i id="fill"></i></div>
+  <div id="card"></div>
+  <div class="done" id="done" style="display:none">
+    <b>All 120 pairs decided.</b>
+    <p>Download the CSV and send it back.</p>
+    <button class="primary" id="export">Download CSV</button>
+  </div>
+</main>
+<footer>
+  <p>This page is a single local file. Nothing you type leaves this computer, and nothing is uploaded
+  anywhere. The CSV it produces drops straight into
+  <code>data-civic/paraphrase_review.csv</code>.</p>
+</footer>
+<script>
+const ITEMS = [{"id": "Q037", "v": 2, "cat": "synthesis", "orig": "Which Unanet project do Canadian employees use for professional development time, and how do they log vacation?", "para": "Which Unanet project do Canadian employees record professional development time under, and how do they log vacation?", "hint": "", "hint_note": ""}, {"id": "Q059", "v": 2, "cat": "insufficient", "orig": "What does the AI Usage Policy say about using ChatGPT with client data?", "para": "What does the AI Usage Policy say about using ChatGPT together with client data?", "hint": "", "hint_note": ""}];
+const KEY = 'ccri.paraphrase.review.d21a1fb2';
+let state = JSON.parse(localStorage.getItem(KEY) || '{"rater":"","decisions":{},"i":0}');
+
+const $ = s => document.querySelector(s);
+const save = () => localStorage.setItem(KEY, JSON.stringify(state));
+const decided = () => Object.keys(state.decisions).length;
+
+function nextIndex(from) {
+  for (let k = from; k < ITEMS.length; k++) {
+    const key = ITEMS[k].id + '|' + ITEMS[k].v;
+    if (!state.decisions[key]) return k;
+  }
+  return ITEMS.length;
+}
+
+function render() {
+  $('#progress').textContent = decided() + ' of ' + ITEMS.length + ' decided';
+  $('#fill').style.width = (100 * decided() / ITEMS.length) + '%';
+  if (state.i >= ITEMS.length) {
+    $('#card').innerHTML = '';
+    $('#done').style.display = 'block';
+    return;
+  }
+  $('#done').style.display = 'none';
+  const it = ITEMS[state.i];
+  const key = it.id + '|' + it.v;
+  const previous = state.decisions[key] || {};
+  $('#card').innerHTML = `
+    <div class="card">
+      <div class="tag">${it.id} · paraphrase ${it.v} · ${it.cat}</div>
+      <div class="lbl">Original question</div><div class="q">${esc(it.orig)}</div>
+      <div class="lbl">Candidate paraphrase</div><div class="box">${esc(it.para)}</div>
+      ${it.hint === '0' ? `<div class="hint"><b>Flagged by an automatic first pass:</b> ${esc(it.hint_note)}</div>` : ''}
+      <textarea id="note" placeholder="Note (optional, but say why when you reject)">${esc(previous.note || '')}</textarea>
+      <div class="actions">
+        <button class="primary" id="approve">✓ Approve meaning</button>
+        <button class="reject" id="reject">✗ Reject</button>
+        <button id="skip">Skip →</button>
+      </div>
+      <p class="kbd" style="margin-top:10px">${state.i + 1} of ${ITEMS.length}</p>
+    </div>`;
+  $('#approve').onclick = () => decide('1');
+  $('#reject').onclick = () => decide('0');
+  $('#skip').onclick = () => { state.i = nextIndex(state.i + 1); save(); render(); };
+}
+
+function decide(decision) {
+  const it = ITEMS[state.i];
+  const note = $('#note').value.trim();
+  if (decision === '0' && !note) { alert('Add a short note explaining what changed.'); return; }
+  state.decisions[it.id + '|' + it.v] = { d: decision, note };
+  state.i = nextIndex(state.i + 1);
+  save(); render();
+}
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+$('#reset').onclick = (e) => {
+  e.preventDefault();
+  if (!confirm('Clear saved progress and start from the first pair?')) return;
+  state = {rater: '', decisions: {}, i: 0};
+  localStorage.removeItem(KEY);
+  location.reload();
+};
+
+$('#start').onclick = () => {
+  const rid = $('#rid').value.trim();
+  if (!rid) { alert('Enter a reviewer ID first.'); return; }
+  state.rater = rid;
+  if ($('#slot')) state.slot = $('#slot').value;
+  state.i = nextIndex(0);
+  save();
+  $('#setup').style.display = 'none';
+  render();
+};
+
+$('#export').onclick = () => {
+  const rows = [['question_id','variation','review_slot','reviewer_id','meaning_preserved','notes']];
+  for (const it of ITEMS) {
+    const d = state.decisions[it.id + '|' + it.v];
+    if (!d) continue;
+    rows.push([it.id, it.v, state.slot || '2', state.rater, d.d, (d.note || '').replace(/[\r\n]+/g, ' ')]);
+  }
+  const csv = rows.map(r => r.map(v => /[",\n]/.test(v) ? '"' + String(v).replace(/"/g, '""') + '"' : v).join(',')).join('\n');
+  const blob = new Blob([csv], {type: 'text/csv'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'paraphrase_review_' + (state.rater || 'reviewer').replace(/[^A-Za-z0-9_-]/g, '_') + '.csv';
+  a.click();
+};
+
+document.addEventListener('keydown', e => {
+  if (['INPUT','TEXTAREA'].includes(document.activeElement.tagName)) return;
+  if ($('#setup').style.display !== 'none') return;
+  const k = e.key.toLowerCase();
+  if (k === 'a') { e.preventDefault(); decide('1'); }
+  if (k === 'r') { e.preventDefault(); decide('0'); }
+  if (k === 's') { e.preventDefault(); $('#skip').click(); }
+});
+
+if (state.rater) { $('#rid').value = state.rater; }
+render();
+if (state.rater) $('#setup').style.display = 'none';
+</script>
+</body></html>

@@ -1,0 +1,47 @@
+question_id,variation,review_slot,reviewer_id,meaning_preserved,notes
+Q005,2,2,Ali,0,"Adds 'managed device' and 'each year' — assumed details not in original (Rule 1, Rule 5)"
+Q006,2,2,Ali,0,"Drops 'for employees who bring their own device' and uses CAD — scope narrowing + assumed currency (Rules 1, 2)"
+Q007,1,2,Ali,0,Assumes the period is measured in days (Rule 1)
+Q008,2,2,Ali,0,"Drops 'US', changes specific days to general arrival, assumes paychecks (Rules 2, 3, 5)"
+Q009,1,2,Ali,0,Adds tool name Unanet (Rule 5)
+Q009,2,2,Ali,0,"Assumes hours as unit and changes to yes/no binary (Rules 1, 4)"
+Q010,1,2,Ali,1,
+Q010,2,2,Ali,0,"Drops 'written' qualifier and changes to open 'how early' (Rules 3, 4)"
+Q011,1,2,Ali,1,
+Q011,2,2,Ali,1,
+Q013,2,2,Ali,0,Assumes weeks as unit (Rule 1)
+Q015,2,2,Ali,0,Assumes weeks as unit (Rule 1)
+Q017,1,2,Ali,1,
+Q017,2,2,Ali,1,
+Q019,2,2,Ali,0,Adds deadline not stated in original (Rule 5)
+Q020,2,2,Ali,0,Changes from process question to 'who fixes it' — answer type shift (Rule 4)
+Q022,2,2,Ali,0,Adds 'on my first day' — narrows scope (Rule 2)
+Q024,2,2,Ali,0,"Completely different scenario (Rule 2, Rule 4)"
+Q026,2,2,Ali,0,Changes Canadian-specific process to general 'who do I tell' (Rule 2)
+Q029,2,2,Ali,0,"Adds 'first two months' — assumed frequency/duration (Rules 1, 5)"
+Q030,2,2,Ali,0,Drops 'by what time' / daily entry detail; changes focus (Rule 2)
+Q031,1,2,Ali,0,Adds 'what must a new employee complete' — new condition (Rule 5)
+Q032,1,2,Ali,0,Assumes 'first 90 days' (Rule 1)
+Q032,2,2,Ali,0,Changes to yes/no 'can the company take back' (Rule 4)
+Q035,1,2,Ali,0,Assumes a 'rate' exists (Rule 1)
+Q035,2,2,Ali,0,"Adds 'overnight work trip' and assumes tool (Rules 1, 5)"
+Q036,1,2,Ali,0,Assumes a specific 'mileage rate' (Rule 1)
+Q037,1,2,Ali,1,
+Q037,2,2,Ali,1,
+Q039,1,2,Ali,1,
+Q040,1,2,Ali,1,
+Q041,1,2,Ali,0,Assumes specific 30/60/90 day reviews (Rule 1)
+Q042,1,2,Ali,0,Assumes 'how long' for sprints (Rule 1)
+Q042,2,2,Ali,0,Assumes sprint length value (Rule 1)
+Q043,2,2,Ali,0,Changes 60 days to 'two months' — assumed unit conversion (Rule 1)
+Q045,2,2,Ali,1,
+Q048,2,2,Ali,0,"Changes university degrees to graduate school and to yes/no (Rules 2, 4)"
+Q051,1,2,Ali,0,"Changes from length after five years to yes/no existence (Rules 1, 4)"
+Q051,2,2,Ali,0,"Drops five-year condition and changes to yes/no (Rules 2, 4)"
+Q052,1,2,Ali,0,Narrows from all job levels to senior engineer only (Rule 2)
+Q053,1,2,Ali,0,Changes 'when laid off' to general 'on termination' (Rule 2)
+Q053,2,2,Ali,0,Changes to yes/no (Rule 4)
+Q054,2,2,Ali,0,Adds 'year-end' and calculation details (Rule 5)
+Q057,2,2,Ali,0,Drops 'ergonomic' and 'home offices' qualifiers (Rule 3)
+Q059,1,2,Ali,0,"Changes ChatGPT-specific to general generative AI and to yes/no (Rules 2, 4)"
+Q059,2,2,Ali,0,Changes ChatGPT to AI chatbots — scope widening (Rule 2)
