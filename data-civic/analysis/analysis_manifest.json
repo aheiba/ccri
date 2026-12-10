@@ -1,0 +1,14 @@
+{
+  "rating_source": "human",
+  "development_questions": 42,
+  "test_questions": 18,
+  "development_responses": 378,
+  "test_responses": 162,
+  "features_exclude_human_labels": true,
+  "split_disjoint": true,
+  "threshold": 0.5,
+  "bootstrap": "paired question clusters; fixed development fits; percentile 95% CI",
+  "single_class_test": false,
+  "ratings_hash": "0cdf57ee3ea7669548d8a7a668b302591b2dfa258a10d60e6b0fbd4f4b51cc2d",
+  "features_hash": "6ed5483a7eff7ce66b2d15f0ea29ac0b9bd69d1045a831a19f412013dbf98bc6"
+}

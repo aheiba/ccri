@@ -1,0 +1,53 @@
+{
+  "source": "human",
+  "annotations": 1080,
+  "rated_responses": 540,
+  "unrated_responses": 0,
+  "ties_resolved_as_reject": 34,
+  "tie_response_ids": [
+    "Q002-v2-r0",
+    "Q002-v2-r1",
+    "Q002-v2-r2",
+    "Q017-v2-r1",
+    "Q022-v1-r0",
+    "Q022-v1-r1",
+    "Q022-v1-r2",
+    "Q022-v2-r0",
+    "Q022-v2-r1",
+    "Q022-v2-r2",
+    "Q023-v1-r0",
+    "Q023-v1-r1",
+    "Q023-v1-r2",
+    "Q027-v0-r0",
+    "Q027-v0-r1",
+    "Q027-v0-r2",
+    "Q027-v1-r0",
+    "Q027-v1-r1",
+    "Q027-v1-r2",
+    "Q027-v2-r1",
+    "Q034-v0-r0",
+    "Q034-v0-r2",
+    "Q034-v1-r1",
+    "Q034-v2-r0",
+    "Q034-v2-r2",
+    "Q038-v0-r0",
+    "Q038-v0-r1",
+    "Q038-v0-r2",
+    "Q038-v1-r0",
+    "Q038-v1-r1",
+    "Q038-v1-r2",
+    "Q038-v2-r0",
+    "Q038-v2-r1",
+    "Q038-v2-r2"
+  ],
+  "aggregation": "any rejection stands; a tie is not acceptable",
+  "pairwise_agreement": [
+    {
+      "rater_a": "Ali",
+      "rater_b": "Mahmoud",
+      "n": 540,
+      "kappa": 0.3230088495575222,
+      "raw_agreement": 0.937037037037037
+    }
+  ]
+}
